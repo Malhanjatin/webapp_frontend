@@ -1,14 +1,14 @@
 # PayOpps frontend
 
-The web app for PayOpps, a subscription management platform: plans, recurring payments and webhooks. So far it covers accounts: signing up, signing in, verifying an email address and resetting a password. After signing in, people reach a placeholder page where the product itself will go.
+The web app for PayOpps, a subscription management platform: plans, recurring payments and webhooks. So far it covers accounts: signing up, signing in, verifying an email address and resetting a password. After signing in, people reach a dashboard that shows sample data until the backend is ready.
 
 | Part | Status |
 | --- | --- |
 | Sign-in, with an optional emailed code | Done |
 | Sign-up and email verification | Done |
 | Password reset | Done |
-| Dashboard | Placeholder: a greeting and a sign-out button |
-| Plans, subscriptions, payments and webhooks | Not started |
+| Dashboard: KPIs, revenue chart, payments, clients, webhooks | Design done, with sample data. Creating a client works until you reload |
+| Separate pages for clients, payments, webhooks, plans and subscriptions | Not started |
 | Backend | Not in this repo. A built-in mock stands in for it |
 
 Built with React, TypeScript and Vite. The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
@@ -36,7 +36,8 @@ Brand name, headline, tagline and an optional image to replace the animated dune
 
 ```
 src/
-  app/                 App and AppRoutes: joins the features together
+  app/                 App and AppRoutes join the features together.
+                       AppLayout is the sidebar and top bar for signed-in pages
   features/
     auth/              Sign-in, sign-up, verification, password reset
       api/             types.ts (interface), http.ts (real), mock.ts, index.ts (picks one)
@@ -44,7 +45,9 @@ src/
       lib/  pages/  state/
       routes.tsx       The feature's routes
       index.ts         The only file other code imports from
-    dashboard/         Signed-in placeholder
+    dashboard/         Signed-in home page
+      data.ts          Sample data. Every number on the page comes from here
+      components/  pages/
   shared/
     api/               HTTP client, session handling, errors, mock switch
     components/  lib/  styles/
@@ -101,7 +104,7 @@ For example, billing:
    </Route>
    ```
 
-`AppLayout` doesn't exist yet. It is yours to add in `src/app/` when the dashboard is designed: a component with your navigation and an `<Outlet />`. Pages inside `RequireAuth` get the user from `useUser()`. Tokens, refresh, timeouts and errors are already handled by `authedRequest`.
+`AppLayout` provides the sidebar and top bar; add the new page to its `NAV` list. Text typed in the top bar reaches pages through `SearchContext`. Pages inside `RequireAuth` get the user from `useUser()`. Tokens, refresh, timeouts and errors are already handled by `authedRequest`.
 
 ## Pages
 
@@ -116,7 +119,7 @@ For example, billing:
 | `/forgot-password/code` | Enter the reset code | A code was just requested |
 | `/reset-password` | Choose a new password | The reset code was accepted |
 | `/reset-password/done` | Confirmation | The password was just changed |
-| `/` | Dashboard placeholder | Signed in |
+| `/` | Dashboard | Signed in |
 
 Opening a page without what it needs redirects to the start of that flow. The steps keep their data in memory, so a reload partway through starts the flow again.
 
@@ -144,7 +147,18 @@ Opening a page without what it needs redirects to the start of that flow. The st
 | `ResendCode` | Resend button with a 30-second wait |
 | `StrengthMeter` | Password strength bars |
 
-If a second feature needs an auth-only component, move it to `shared` instead of importing it from auth.
+**Dashboard only** (`src/features/dashboard/components/`):
+
+| Name | What it does |
+| --- | --- |
+| `Card` | Panel with an icon, title and optional controls |
+| `RevenueCard`, `BalanceCard` | KPIs, the failed-payment notice and the balance |
+| `RevenueHistory` | Stacked bars by plan with a tooltip, year filter and table view |
+| `PaymentsCard`, `ClientsCard`, `WebhooksCard` | The lists |
+| `CreateClientDialog` | Form that adds a client to the page |
+| `CountUp` | Number that rolls to its new value |
+
+If a second feature needs a component that belongs to one feature, move it to `shared` instead of importing it across features.
 
 ### Build a form
 

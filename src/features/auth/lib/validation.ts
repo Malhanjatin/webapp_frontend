@@ -1,10 +1,5 @@
 export const MIN_PASSWORD_LENGTH = 8
 
-export function emailError(value: string): string | undefined {
-  if (!value.trim()) return 'Enter your email address.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) return 'Enter a valid email, like name@example.com.'
-}
-
 export function newPasswordError(value: string): string | undefined {
   if (!value) return 'Choose a password.'
   if (value.length < MIN_PASSWORD_LENGTH) return `Use at least ${MIN_PASSWORD_LENGTH} characters.`

@@ -5,10 +5,11 @@ import { MailIcon, UserIcon } from '@/shared/components/Icons'
 import { Page } from '@/shared/components/Page'
 import { SubmitRow } from '@/shared/components/SubmitRow'
 import { useForm } from '@/shared/lib/useForm'
+import { emailError } from '@/shared/lib/validation'
 import { paths } from '@/shared/paths'
 import { authApi } from '../api'
 import { StrengthMeter } from '../components/StrengthMeter'
-import { emailError, newPasswordError } from '../lib/validation'
+import { newPasswordError } from '../lib/validation'
 import { useAuth } from '../state/AuthProvider'
 
 export function RegisterPage() {

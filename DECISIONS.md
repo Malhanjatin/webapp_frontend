@@ -18,6 +18,7 @@ To add an entry, copy the format and take the next number. If a decision changes
 | 8 | [Few dependencies](#8-few-dependencies) |
 | 9 | [The panel is drawn in code](#9-the-panel-is-drawn-in-code) |
 | 10 | [Vite 6 and TypeScript 5.9](#10-vite-6-and-typescript-59) |
+| 11 | [The dashboard runs on one file of sample data](#11-the-dashboard-runs-on-one-file-of-sample-data) |
 
 Things we haven't decided yet are [at the end](#open-questions).
 
@@ -119,9 +120,19 @@ Things we haven't decided yet are [at the end](#open-questions).
 
 **Reconsider when:** Everyone is on Node 22 or later. Then upgrade both.
 
+## 11. The dashboard runs on one file of sample data
+
+**Decision:** The dashboard is static. All its numbers come from `src/features/dashboard/data.ts`, and most are calculated from the list of clients. It has no `api/` folder yet, and the page is labelled "Sample data".
+
+**Why:** Auth is the current focus, and it needs a real page to land on. Calculating the numbers from one list keeps them consistent: creating a client updates the revenue, chart and payments together.
+
+**Cost:** Nothing is saved, so a reload resets it. The balance and webhook figures are fixed values.
+
+**Reconsider when:** The backend has client and payment endpoints. Then add `api/` as described in decision 3 and delete the sample data.
+
 ## Open questions
 
-- **Dashboard:** What does it show, and what is its layout? It borrows the auth layout for now.
+- **Dashboard:** Which figures matter most to customers? The current set is a first proposal.
 - **Backend:** Which endpoints and response formats will it use?
 - **Return to the page you wanted:** Signing in always leads to `/`, even if you first opened another protected page. This matters once there are more pages.
 - **Automated tests:** None are in the repo yet. The flows were checked in Chrome with temporary scripts. Safari, Firefox, real phones and screen readers haven't been tested.

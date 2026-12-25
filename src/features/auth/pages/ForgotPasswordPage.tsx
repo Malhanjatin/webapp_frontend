@@ -4,9 +4,9 @@ import { MailIcon } from '@/shared/components/Icons'
 import { Page } from '@/shared/components/Page'
 import { SubmitRow } from '@/shared/components/SubmitRow'
 import { useForm } from '@/shared/lib/useForm'
+import { emailError } from '@/shared/lib/validation'
 import { paths } from '@/shared/paths'
 import { authApi } from '../api'
-import { emailError } from '../lib/validation'
 import { useAuth } from '../state/AuthProvider'
 
 export function ForgotPasswordPage() {

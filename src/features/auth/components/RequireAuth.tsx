@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, Outlet } from 'react-router-dom'
 import { toApiError } from '@/shared/api'
+import { GlowArea } from '@/shared/components/Glow'
 import { Page } from '@/shared/components/Page'
 import { paths } from '@/shared/paths'
 import { authApi } from '../api'
@@ -32,24 +33,33 @@ export function RequireAuth() {
   if (user) return <Outlet />
   if (user === null) return <Navigate to={paths.login} replace />
 
-  if (!error) {
-    return (
-      <p className="subtitle" role="status">
-        Checking your session…
-      </p>
-    )
-  }
   return (
-    <Page eyebrow="Connection problem" title="Can’t load your account" subtitle="Your session couldn’t be checked.">
-      <p className="form-error" role="alert">
-        {error}
-      </p>
-      <button type="button" className="button" data-glow onClick={restore}>
-        Try again
-      </button>
-      <p className="footer">
-        <Link to={paths.login}>Go to sign in</Link>
-      </p>
-    </Page>
+    <div className="shell">
+      <main className="side">
+        <GlowArea>
+          {error ? (
+            <Page
+              eyebrow="Connection problem"
+              title="Can’t load your account"
+              subtitle="Your session couldn’t be checked."
+            >
+              <p className="form-error" role="alert">
+                {error}
+              </p>
+              <button type="button" className="button" data-glow onClick={restore}>
+                Try again
+              </button>
+              <p className="footer">
+                <Link to={paths.login}>Go to sign in</Link>
+              </p>
+            </Page>
+          ) : (
+            <p className="subtitle" role="status">
+              Checking your session…
+            </p>
+          )}
+        </GlowArea>
+      </main>
+    </div>
   )
 }
