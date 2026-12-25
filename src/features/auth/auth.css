@@ -1,0 +1,258 @@
+/* ------------------------------------------------------------- layout */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+  background: linear-gradient(to bottom, #000 0%, #0a1533 40%, #1c3187 74%);
+}
+
+.panel {
+  position: sticky;
+  top: 16px;
+  flex: none;
+  width: 49.5%;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  border-radius: 10px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.side {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 32px 24px;
+}
+
+/* -------------------------------------------------------------- panel */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(187deg, transparent 67%, #606897 67.2%, #18204f 77%, #060722 100%),
+    linear-gradient(161deg, transparent 34%, #060724 34.3%),
+    linear-gradient(to bottom, #10183a 0%, #2a4174 17%, #5d7fb8 26%, #e9e7dc 34%);
+}
+
+
+.scene canvas,
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene canvas[hidden] {
+  display: none;
+}
+
+
+.pitch {
+  position: absolute;
+  inset: auto 24px 52px;
+  text-align: center;
+}
+
+.headline {
+  /* Helvetica Neue where installed (macOS, iOS), Inter elsewhere. */
+  font-family: 'Helvetica Neue', 'Inter Variable', sans-serif;
+  font-size: clamp(30px, 2.92vw, 57px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  word-spacing: -0.09em;
+}
+
+.headline span {
+  display: block;
+}
+
+.tagline {
+  margin-top: 8px;
+  font-size: 14px;
+  letter-spacing: 0.005em;
+  color: #9a9dba;
+  text-wrap: balance;
+}
+
+/* --------------------------------------------------------- form extras */
+
+.forgot {
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.forgot a {
+  font-weight: 400;
+  text-decoration-color: currentColor;
+}
+
+.resend {
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- otp */
+
+.otp {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.otp input {
+  width: 100%;
+  height: 57px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(to bottom, rgb(6 18 52 / 0.72), rgb(10 24 72 / 0.72));
+  font-size: 22px;
+  font-weight: 500;
+  text-align: center;
+  caret-color: var(--glow);
+}
+
+.otp input:hover {
+  border-color: rgb(120 150 225 / 0.6);
+}
+
+.otp input:focus-visible {
+  border-color: rgb(110 156 255 / 0.65);
+  outline: none;
+  background: linear-gradient(to bottom, #061433, #0a1c44);
+  box-shadow:
+    inset 0 0 20px rgb(62 108 210 / 0.34),
+    inset 0 -9px 18px rgb(62 108 210 / 0.26);
+}
+
+.field[data-invalid] .otp input {
+  border-color: var(--error-line);
+}
+
+.otp input[data-filled] {
+  animation: pop 0.28s var(--ease);
+}
+
+@keyframes pop {
+  35% {
+    transform: scale(1.12);
+  }
+}
+
+/* ----------------------------------------------------------- strength */
+
+.strength {
+  --level: #ff7b7b;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.strength[data-strength='2'] { --level: #ffc163; }
+.strength[data-strength='3'] { --level: #8fb2ff; }
+.strength[data-strength='4'] { --level: #6fe0a8; }
+
+.strength-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.strength-bars span {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(150 172 230 / 0.22);
+  transition: background-color 0.25s;
+}
+
+.strength-bars span[data-on] {
+  background: var(--level);
+}
+
+/* --------------------------------------------------------------- tick */
+
+.tick {
+  width: 76px;
+  margin-bottom: 30px;
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick > * {
+  stroke-dasharray: 1;
+  animation: draw 0.7s 0.3s ease-out backwards;
+}
+
+.tick path {
+  stroke: var(--text);
+  stroke-width: 4;
+  animation-duration: 0.4s;
+  animation-delay: 0.9s;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+
+/* -------------------------------------------------- small screens */
+
+@media (max-width: 859.98px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .panel {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: max(30vh, 190px);
+    height: max(30dvh, 190px);
+  }
+
+  .side {
+    align-content: start;
+    padding: 36px 4px 24px;
+  }
+
+  .pitch {
+    bottom: 18px;
+  }
+
+  .headline {
+    font-size: 27px;
+  }
+
+  /* The banner crop puts the text over the bright dune edge. */
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to bottom, transparent, rgb(3 5 28 / 0.85) 75%);
+  }
+
+  .tagline {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #c6cbe2;
+  }
+}

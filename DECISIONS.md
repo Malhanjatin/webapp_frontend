@@ -1,0 +1,128 @@
+# Frontend decisions
+
+Why the frontend is built the way it is, what each choice costs, and when to reconsider it. For how to run and extend the app, see the [README](README.md).
+
+To add an entry, copy the format and take the next number. If a decision changes, don't rewrite it: mark it "Replaced by #N", so the history stays readable.
+
+## Summary
+
+| # | Decision |
+| --- | --- |
+| 1 | [One folder per feature](#1-one-folder-per-feature) |
+| 2 | [One list of URLs, and routes owned by features](#2-one-list-of-urls-and-routes-owned-by-features) |
+| 3 | [Each API is an interface with a real and a mock version](#3-each-api-is-an-interface-with-a-real-and-a-mock-version) |
+| 4 | [One shared HTTP client](#4-one-shared-http-client) |
+| 5 | [Access token in memory, refresh token in a cookie](#5-access-token-in-memory-refresh-token-in-a-cookie) |
+| 6 | [Data between steps stays in memory, never in the URL](#6-data-between-steps-stays-in-memory-never-in-the-url) |
+| 7 | [Password reset never reveals whether an account exists](#7-password-reset-never-reveals-whether-an-account-exists) |
+| 8 | [Few dependencies](#8-few-dependencies) |
+| 9 | [The panel is drawn in code](#9-the-panel-is-drawn-in-code) |
+| 10 | [Vite 6 and TypeScript 5.9](#10-vite-6-and-typescript-59) |
+
+Things we haven't decided yet are [at the end](#open-questions).
+
+## 1. One folder per feature
+
+**Decision:** Code is grouped by what it does for the user (`features/auth`, `features/dashboard`), not by file type. `shared` holds what several features use, and `app` joins them together. Features import each other only through their `index.ts`.
+
+**Why:** More services will follow auth. With one big `components` or `pages` folder, every new service would mix its files with the others. This way, a feature can be understood, changed or removed in one place.
+
+**Cost:** You have to decide whether something is shared or belongs to one feature. Start it in the feature, and move it to `shared` when a second one needs it.
+
+**Reconsider when:** Imports start breaking the rules. Nothing enforces them today; an ESLint import rule would.
+
+## 2. One list of URLs, and routes owned by features
+
+**Decision:** Every URL is in `src/shared/paths.ts`. Each feature lists its own routes in `routes.tsx`, and `src/app/AppRoutes.tsx` combines them. Signed-in pages sit inside the `RequireAuth` guard.
+
+**Why:** Changing a URL is a one-line edit, and TypeScript catches links to paths that don't exist. Protection is applied in one visible place, so a page can't forget to check.
+
+**Cost:** Adding a page touches `paths.ts` as well as the feature.
+
+**Reconsider when:** The download gets slow. All pages load up front today; loading each feature on demand would fix that.
+
+## 3. Each API is an interface with a real and a mock version
+
+**Decision:** Pages call an interface such as `AuthApi`. `http.ts` talks to the backend and `mock.ts` imitates it in the browser. `VITE_USE_MOCK` picks one. Endpoint paths appear only in the feature's `http.ts`.
+
+**Why:** The frontend can be built and demonstrated before the backend exists. When the backend arrives, differences are handled in one file and the pages don't change.
+
+**Cost:** Two versions to keep in step. TypeScript checks that their shapes match, not that they behave alike.
+
+**Note:** The current endpoint paths and response formats are placeholders until the backend is agreed.
+
+## 4. One shared HTTP client
+
+**Decision:** All requests go through `src/shared/api/client.ts`: `authedRequest` for signed-in calls, `request` for the rest. Every failure becomes an `ApiError` with a `kind`, such as `network`, `timeout` or `rate_limit`.
+
+**Why:** Timeouts, rate limits and expired tokens are easy to get wrong, so they are solved once. If several requests find the token expired at the same moment, they share one refresh; separate refreshes could invalidate each other and sign the user out.
+
+**Cost:** The client doesn't cache or refetch data.
+
+**Reconsider when:** Several pages show the same server data. A library such as TanStack Query could sit on top of the client.
+
+## 5. Access token in memory, refresh token in a cookie
+
+**Decision:** The short-lived access token is a JavaScript variable, never `localStorage`. The refresh token is an `httpOnly` cookie that JavaScript can't read.
+
+**Why:** If a malicious script ever runs on the page, it can't collect a stored token to use later. The script could still act while the page is open, so this limits the damage; it doesn't prevent the attack.
+
+**Cost:** Every reload needs a request to get a new access token. The backend must set the cookie correctly and protect the refresh endpoint against CSRF.
+
+## 6. Data between steps stays in memory, never in the URL
+
+**Decision:** The email, code request ID and reset token pass between steps in React context. A step opened without its data redirects to the start.
+
+**Why:** URLs end up in browser history, server logs and shared links. A reset token must not.
+
+**Cost:** Reloading partway through a flow starts it again.
+
+**Watch out:** Clear this data on the page you arrive at, never in the same step as `navigate()`. The old page renders once more before it goes away. Without its data, its guard sends the user back to sign-in, even though the code was right.
+
+## 7. Password reset never reveals whether an account exists
+
+**Decision:** The code page always says "If an account exists for…". Even if the backend refuses an unknown email, the UI moves on as usual, and the code then fails like any wrong code.
+
+**Why:** Otherwise anyone could use the form to find out who has an account.
+
+**Cost:** Someone who mistypes their email isn't told. The backend must also respond identically, because its raw response is visible in the browser's network tools.
+
+**Exception:** Sign-up does say when an email is already registered. That was chosen for clarity, and it means sign-up can reveal an account.
+
+## 8. Few dependencies
+
+**Decision:** React, React Router and the Inter font are the only runtime dependencies. There is no UI kit, form library or animation library; styles are plain CSS.
+
+**Why:** This was a requirement from the start. It keeps the download small and leaves the design fully under our control.
+
+**Cost:** We maintain our own form logic (`useForm`) and components, including their accessibility. CSS class names are global and can clash.
+
+**Reconsider when:** The dashboard needs complex controls such as date pickers, data tables or menus. Accessible versions of those take a lot of work to build well.
+
+## 9. The panel is drawn in code
+
+**Decision:** The dunes on the left are a WebGL shader (`dunes.ts`), not an image or video. It is limited to 30 frames a second, pauses when the tab is hidden, stays still for people who prefer reduced motion, and falls back to a CSS gradient.
+
+**Why:** It stays sharp at any size, moves gently and needs no image download. The panel stays mounted across auth pages, so the animation never restarts.
+
+**Cost:** Shader code is hard to edit without experience. For a simpler route, set `panelImage` in `src/config.ts` to use a picture instead.
+
+**Before launch:** The scene closely follows Apple's macOS Mojave wallpaper. Confirm we may use it, or replace it.
+
+## 10. Vite 6 and TypeScript 5.9
+
+**Decision:** We are on Vite 6 and TypeScript 5.9, although newer major versions exist.
+
+**Why:** The project was started on Node 21, which newer Vite versions don't support. TypeScript 5.9 was the cautious choice over the recent version 7.
+
+**Cost:** Installing on Node 21 shows a version warning, because Vite 6 officially supports 18, 20 and 22+.
+
+**Reconsider when:** Everyone is on Node 22 or later. Then upgrade both.
+
+## Open questions
+
+- **Dashboard:** What does it show, and what is its layout? It borrows the auth layout for now.
+- **Backend:** Which endpoints and response formats will it use?
+- **Return to the page you wanted:** Signing in always leads to `/`, even if you first opened another protected page. This matters once there are more pages.
+- **Automated tests:** None are in the repo yet. The flows were checked in Chrome with temporary scripts. Safari, Firefox, real phones and screen readers haven't been tested.
+- **Hosting:** Not chosen. It must serve `index.html` for unknown paths.
