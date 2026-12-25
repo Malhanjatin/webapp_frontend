@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { config } from '@/config'
+import { LogoMark } from '@/shared/components/Icons'
 import { startDunes } from './dunes'
 
 export function ScenePanel() {
@@ -16,6 +17,10 @@ export function ScenePanel() {
       <div className="scene" ref={scene} aria-hidden="true">
         {config.panelImage && <img src={config.panelImage} alt="" />}
       </div>
+      <p className="brand">
+        <LogoMark />
+        {config.brand}
+      </p>
       <div className="pitch">
         <p className="headline">
           {config.headline.map((line) => (

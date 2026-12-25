@@ -1,4 +1,5 @@
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { config } from '@/config'
 import { Field, PasswordField } from '@/shared/components/Field'
 import { MailIcon, UserIcon } from '@/shared/components/Icons'
 import { Page } from '@/shared/components/Page'
@@ -31,7 +32,7 @@ export function RegisterPage() {
   if (user) return <Navigate to={paths.home} replace />
 
   return (
-    <Page eyebrow="Get started" title="Create an account" subtitle="We’ll email you a code to confirm it’s you.">
+    <Page eyebrow={`Get started with ${config.brand}`} title="Create an account" subtitle="We’ll email you a code to confirm it’s you.">
       <form {...form.formProps}>
         <Field
           {...form.field('name')}

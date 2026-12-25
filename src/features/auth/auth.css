@@ -56,6 +56,18 @@
 }
 
 
+.brand {
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
 .pitch {
   position: absolute;
   inset: auto 24px 52px;
@@ -74,6 +86,10 @@
 
 .headline span {
   display: block;
+}
+
+.headline span + span {
+  font-style: italic;
 }
 
 .tagline {
@@ -232,6 +248,12 @@
   .side {
     align-content: start;
     padding: 36px 4px 24px;
+  }
+
+  .brand {
+    top: 16px;
+    left: 18px;
+    font-size: 15px;
   }
 
   .pitch {

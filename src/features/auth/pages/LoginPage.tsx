@@ -37,7 +37,7 @@ export function LoginPage() {
   if (user) return <Navigate to={paths.home} replace />
 
   return (
-    <Page eyebrow="Login your account" title="Welcome Back!" subtitle="Enter your email and password">
+    <Page eyebrow="Log in to your account" title="Welcome Back!" subtitle="Sign in to manage your subscriptions">
       <form {...form.formProps}>
         <Field
           {...form.field('email')}

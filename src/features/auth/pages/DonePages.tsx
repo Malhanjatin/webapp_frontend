@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
+import { config } from '@/config'
 import { Page } from '@/shared/components/Page'
 import { paths } from '@/shared/paths'
 import { type Flow, useAuth } from '../state/AuthProvider'
@@ -42,7 +43,7 @@ export const EmailVerifiedPage = () => (
     completed="verify"
     startPath={paths.login}
     title="Email verified"
-    subtitle="Your account is ready. Sign in to get started."
+    subtitle={`Your ${config.brand} account is ready. Sign in to get started.`}
   />
 )
 

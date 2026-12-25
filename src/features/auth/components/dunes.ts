@@ -198,7 +198,7 @@ void main() {
   vec3 col = paint(p.y / 405.0, 254.0);
   col -= vec3(0.15, 0.13, 0.075) * exp(-max(p.x, 0.0) / 230.0) * bump(p.y - 262.0, 75.0);
   col += vec3(-0.012, 0.0, 0.022) * smoothstep(120.0, 260.0, p.y);
-  float stars = star(p, vec2(107, 45), 1.1, 1.1) + star(p, vec2(715, 174), 1.3, 0.8)
+  float stars = star(p, vec2(318, 58), 1.1, 1.1) + star(p, vec2(715, 174), 1.3, 0.8)
     + star(p, vec2(893, 256), 1.3, 1.4) + 0.4 * star(p, vec2(143, 203), 1.1, 0.9)
     + 0.35 * star(p, vec2(725, 63), 1.1, 1.3) + 0.3 * star(p, vec2(402, 96), 1.0, 1.7);
   col += vec3(0.62, 0.7, 0.85) * stars;

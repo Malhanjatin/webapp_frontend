@@ -1,6 +1,6 @@
-# Openartistic frontend
+# PayOpps frontend
 
-The web app for Openartistic, a product for generating art with AI. So far it covers accounts: signing up, signing in, verifying an email address and resetting a password. After signing in, people reach a placeholder page where the product itself will go.
+The web app for PayOpps, a subscription management platform: plans, recurring payments and webhooks. So far it covers accounts: signing up, signing in, verifying an email address and resetting a password. After signing in, people reach a placeholder page where the product itself will go.
 
 | Part | Status |
 | --- | --- |
@@ -8,7 +8,7 @@ The web app for Openartistic, a product for generating art with AI. So far it co
 | Sign-up and email verification | Done |
 | Password reset | Done |
 | Dashboard | Placeholder: a greeting and a sign-out button |
-| Art generation and everything else | Not started |
+| Plans, subscriptions, payments and webhooks | Not started |
 | Backend | Not in this repo. A built-in mock stands in for it |
 
 Built with React, TypeScript and Vite. The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
