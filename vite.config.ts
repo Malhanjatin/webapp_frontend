@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react(), secureBuild()],
   // Keep in step with "paths" in tsconfig.json.
   resolve: { alias: { '@': '/src' } },
+  build: { sourcemap: false },
   test: {
     environment: 'jsdom',
     setupFiles: 'src/test/setup.ts',

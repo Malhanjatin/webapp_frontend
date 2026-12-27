@@ -26,6 +26,7 @@ export function secureBuild(): Plugin {
   return {
     name: 'secure-build',
     apply: 'build',
+    enforce: 'post',
 
     configResolved({ env }) {
       // Attack: a public site with the mock on accepts almost any password.
@@ -40,9 +41,13 @@ export function secureBuild(): Plugin {
       }
     },
 
-    // Second check, on the result: finds mock code however it got in.
+    // Checks the result, so a problem is found however it got in.
     generateBundle(_, bundle) {
       for (const file of Object.values(bundle)) {
+        // Attack: a source map gives anyone our full source, with comments, to look for weak spots.
+        if (file.fileName.endsWith('.map') || (file.type === 'chunk' && file.map)) {
+          throw new Error(`${file.fileName} would publish a source map. Remove build.sourcemap.`)
+        }
         if (file.type !== 'chunk') continue
         const mock = Object.entries(file.modules).find(([id, code]) => MOCK_FILE.test(id) && code.renderedLength > 0)
         if (mock) throw new Error(`${file.fileName} contains mock code from ${mock[0]}.`)
