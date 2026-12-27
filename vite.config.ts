@@ -1,9 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { secureBuild } from './scripts/secureBuild'
+import { previewWithSecurityHeaders } from './scripts/securityHeaders'
 
 export default defineConfig({
-  plugins: [react(), secureBuild()],
+  plugins: [react(), secureBuild(), previewWithSecurityHeaders()],
   // Keep in step with "paths" in tsconfig.json.
   resolve: { alias: { '@': '/src' } },
   build: { sourcemap: false },
