@@ -131,5 +131,6 @@ export const httpApi: AuthApi = {
     }
     endSession()
   },
+  forgetSession: endSession,
   onSessionExpired,
 }

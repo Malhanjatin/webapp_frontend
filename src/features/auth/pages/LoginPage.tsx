@@ -12,7 +12,7 @@ import { useAuth } from '../contexts/AuthProvider'
 
 export function LoginPage() {
   const navigate = useNavigate()
-  const { user, setUser, flow, startFlow } = useAuth()
+  const { user, signedIn, flow, startFlow } = useAuth()
   const form = useForm({
     initial: { email: flow.email ?? '', password: '' },
     validate: ({ email, password }) => ({
@@ -23,7 +23,7 @@ export function LoginPage() {
     onSuccess: (result, values) => {
       const email = values.email.trim()
       if (result.status === 'authenticated') {
-        setUser(result.user)
+        signedIn(result.user)
         navigate(paths.dashboard, { replace: true })
       } else if (result.status === 'otp_required') {
         startFlow({ purpose: 'login', email, challengeId: result.challengeId })

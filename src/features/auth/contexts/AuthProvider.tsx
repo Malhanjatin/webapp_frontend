@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { authApi, type User } from '../api'
+import { onOtherTabChange, tellOtherTabs } from '../utils/otherTabs'
 
 /** Data handed from one step to the next. Kept in memory, never in the URL. */
 export interface Flow {
@@ -15,7 +16,12 @@ export interface Flow {
 interface AuthState {
   /** undefined: not checked yet. null: signed out. */
   user: User | null | undefined
+  /** Records what a session check found. Use signedIn and signedOut when the user did something. */
   setUser: (user: User | null) => void
+  /** Call after a successful sign-in. The other tabs switch to this user. */
+  signedIn: (user: User) => void
+  /** Call after a successful sign-out. The other tabs sign out too. */
+  signedOut: () => void
   flow: Flow
   /** Replaces the whole flow. */
   startFlow: (flow: Flow) => void
@@ -37,11 +43,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const updateFlow = useCallback((patch: Flow) => startFlow((now) => ({ ...now, ...patch })), [])
   const clearFlow = useCallback(() => startFlow({}), [])
 
+  const signedIn = useCallback((next: User) => {
+    setUser(next)
+    tellOtherTabs('signed-in')
+  }, [])
+  const signedOut = useCallback(() => {
+    setUser(null)
+    tellOtherTabs('signed-out')
+  }, [])
+
   useEffect(() => authApi.onSessionExpired(() => setUser(null)), [])
 
+  // Removing the user also removes the signed-in pages, and with them all data they loaded.
+  useEffect(
+    () =>
+      onOtherTabChange((change) => {
+        authApi.forgetSession()
+        // undefined makes RequireAuth ask the server who is signed in now.
+        setUser(change === 'signed-out' ? null : undefined)
+      }),
+    [],
+  )
+
   const value = useMemo(
-    () => ({ user, setUser, flow, startFlow, updateFlow, clearFlow }),
-    [user, flow, updateFlow, clearFlow],
+    () => ({ user, setUser, signedIn, signedOut, flow, startFlow, updateFlow, clearFlow }),
+    [user, signedIn, signedOut, flow, updateFlow, clearFlow],
   )
   return <AuthContext value={value}>{children}</AuthContext>
 }

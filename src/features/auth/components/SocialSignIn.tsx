@@ -12,7 +12,7 @@ const PROVIDERS = [
 ] as const
 
 export function SocialSignIn() {
-  const { setUser } = useAuth()
+  const { signedIn } = useAuth()
   const [params] = useSearchParams()
   const [busy, setBusy] = useState<SocialProvider>()
   // The backend returns to /login?error=social when the provider step fails or is cancelled.
@@ -39,7 +39,7 @@ export function SocialSignIn() {
     setError(undefined)
     try {
       // The page redirects once there is a user.
-      setUser(await authApi.signInWith(provider))
+      signedIn(await authApi.signInWith(provider))
     } catch (cause) {
       setError(toApiError(cause).message)
       setBusy(undefined)

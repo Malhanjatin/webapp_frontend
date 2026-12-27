@@ -48,6 +48,8 @@ export interface AuthApi {
   /** Resolves to null when there is no session to restore. */
   restoreSession(): Promise<User | null>
   logout(): Promise<void>
+  /** Drops what this tab holds, without a request. For when another tab signed in or out. */
+  forgetSession(): void
   /** Called when a session can no longer be refreshed. Returns an unsubscribe function. */
   onSessionExpired(listener: () => void): () => void
 }

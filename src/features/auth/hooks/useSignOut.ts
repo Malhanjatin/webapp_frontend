@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AuthProvider'
 
 /** RequireAuth redirects to sign-in once the user is gone. */
 export function useSignOut() {
-  const { setUser } = useAuth()
+  const { signedOut } = useAuth()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string>()
   const inFlight = useRef(false)
@@ -17,7 +17,7 @@ export function useSignOut() {
     setError(undefined)
     try {
       await authApi.logout()
-      setUser(null)
+      signedOut()
     } catch (cause) {
       setError(toApiError(cause).message)
     } finally {

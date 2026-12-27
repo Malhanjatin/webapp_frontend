@@ -6,7 +6,7 @@ import { useAuth } from '../contexts/AuthProvider'
 
 export function LoginOtpPage() {
   const navigate = useNavigate()
-  const { setUser } = useAuth()
+  const { signedIn } = useAuth()
   return (
     <OtpPage
       purpose="login"
@@ -20,7 +20,7 @@ export function LoginOtpPage() {
       resend={authApi.resendLoginOtp}
       onVerified={(user) => {
         // The flow is cleared by RequireAuth, not here; see clearFlow.
-        setUser(user)
+        signedIn(user)
         navigate(paths.dashboard, { replace: true })
       }}
     />

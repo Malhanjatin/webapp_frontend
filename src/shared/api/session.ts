@@ -18,11 +18,13 @@ export function setRefreshHandler(handler: () => Promise<string>) {
 
 export function startSession(token: string) {
   sessionEpoch++
+  refreshing = null
   accessToken = token
 }
 
 export function endSession() {
   sessionEpoch++
+  refreshing = null
   accessToken = null
 }
 
@@ -47,10 +49,19 @@ function refresh(): Promise<string> {
       }
       throw error
     } finally {
-      refreshing = null
+      // After a change of session, "refreshing" may already be the next person's request.
+      if (epoch === sessionEpoch) refreshing = null
     }
   })()
   return refreshing
+}
+
+/**
+ * Attack: after another person signs in, a late request or answer of the previous
+ * person would run as, or be shown to, the new one. Such requests stop here.
+ */
+function stopIfSessionChanged(epoch: number) {
+  if (epoch !== sessionEpoch) throw new ApiError('unauthorized', 'Your session has changed. Please try again.')
 }
 
 /** Sends the access token and, on a 401, refreshes it once and retries. */
@@ -58,13 +69,21 @@ export async function authedRequest<T>(
   path: string,
   options: Omit<RequestOptions, 'token'> = {},
 ): Promise<T> {
+  const epoch = sessionEpoch
   const token = accessToken ?? (await refresh())
+  stopIfSessionChanged(epoch)
   try {
-    return await request<T>(path, { ...options, token })
+    const result = await request<T>(path, { ...options, token })
+    stopIfSessionChanged(epoch)
+    return result
   } catch (error) {
+    stopIfSessionChanged(epoch)
     if (!(error instanceof ApiError) || error.kind !== 'unauthorized') throw error
     // Another request may already have replaced the token this one used.
     const fresh = accessToken && accessToken !== token ? accessToken : await refresh()
-    return request<T>(path, { ...options, token: fresh })
+    stopIfSessionChanged(epoch)
+    const result = await request<T>(path, { ...options, token: fresh })
+    stopIfSessionChanged(epoch)
+    return result
   }
 }

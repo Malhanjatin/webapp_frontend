@@ -114,6 +114,9 @@ export function createMockApi(): AuthApi {
       await wait()
       session = null
     },
+    forgetSession() {
+      session = null
+    },
     onSessionExpired: () => () => {},
   }
 }
