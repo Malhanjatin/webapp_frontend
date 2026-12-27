@@ -1,10 +1,16 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   plugins: [react()],
   // Keep in step with "paths" in tsconfig.json.
   resolve: { alias: { '@': '/src' } },
+  test: {
+    environment: 'jsdom',
+    setupFiles: 'src/test/setup.ts',
+    restoreMocks: true,
+    unstubGlobals: true,
+  },
   server: {
     proxy: {
       // The backend. Requests keep the /v1 prefix.

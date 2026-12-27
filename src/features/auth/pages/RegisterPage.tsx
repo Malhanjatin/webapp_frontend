@@ -36,7 +36,7 @@ export function RegisterPage() {
   const { setValue } = form
   useEffect(() => {
     if (flow.email) setValue('email', flow.email)
-    // Only when the email changes: setValue is new on each render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- setValue is new on each render; run only when the email changes
   }, [flow.email])
 
   if (user) return <Navigate to={paths.dashboard} replace />

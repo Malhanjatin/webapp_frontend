@@ -8,7 +8,7 @@ export function Toast({ message, onDone }: { message: string; onDone: () => void
     if (!message) return
     const timer = setTimeout(onDone, VISIBLE_MS)
     return () => clearTimeout(timer)
-    // onDone is left out: a new function on each render must not restart the timer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new onDone on each render must not restart the timer
   }, [message])
 
   return (
