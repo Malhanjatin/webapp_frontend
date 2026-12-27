@@ -22,6 +22,10 @@ To add an entry, copy the format and take the next number. If a decision changes
 | 12 | [The backend runs Google and Apple sign-in](#12-the-backend-runs-google-and-apple-sign-in) |
 | 13 | [Each subject is its own feature, and a script enforces it](#13-each-subject-is-its-own-feature-and-a-script-enforces-it) |
 | 14 | [The public website is part of this app](#14-the-public-website-is-part-of-this-app) |
+| 15 | [Screens without a backend are switched off](#15-screens-without-a-backend-are-switched-off) |
+| 16 | [Unsafe builds fail](#16-unsafe-builds-fail) |
+| 17 | [All tabs share one session](#17-all-tabs-share-one-session) |
+| 18 | [Tests run the real app, and lint guards the risky parts](#18-tests-run-the-real-app-and-lint-guards-the-risky-parts) |
 
 Things we haven't decided yet are [at the end](#open-questions).
 
@@ -155,6 +159,8 @@ Things we haven't decided yet are [at the end](#open-questions).
 
 **Reconsider when:** Several people work on the code. Add ESLint then for general mistakes; it can take over the import rules too.
 
+**Update:** ESLint was added in [#18](#18-tests-run-the-real-app-and-lint-guards-the-risky-parts), for general mistakes and security. The script still checks the imports.
+
 ## 14. The public website is part of this app
 
 **Decision:** The website at `/` is the `landing` feature. The dashboard moved to `/dashboard`. The same sections also appear below the forms on `/login` and `/register`, but not on the later steps such as codes. The product pictures are the real dashboard cards with sample data, not screenshots.
@@ -165,12 +171,50 @@ Things we haven't decided yet are [at the end](#open-questions).
 
 **Reconsider when:** Search traffic or loading speed starts to matter. Then load each feature on demand, or move the website to a tool that produces ready-made HTML.
 
+## 15. Screens without a backend are switched off
+
+**Decision:** Sign-up, email verification, sign-in codes, password reset, Google and Apple are off in `src/config/screens.ts`. Links to them disappear and their addresses lead to sign-in. "Get Started" opens sign-in for now. The code stays.
+
+**Why:** A form that can't work still collects real passwords and emails. One file means a screen can't be half on, with a button but no page.
+
+**Cost:** "Get Started" and "Start for Free" lead visitors without an account to a sign-in form they can't use yet.
+
+**Reconsider when:** The backend has the endpoints of a screen. Then set its switch to `true`.
+
+## 16. Unsafe builds fail
+
+**Decision:** `npm run build` stops if the mock is on, the API address isn't https, or source maps would be published. The security headers are defined in `scripts/securityHeaders.ts`; `npm run preview` sends them, and a host has to be set up to do the same.
+
+**Why:** These mistakes look fine on screen, so nobody would notice them after release. The headers are not in a `<meta>` tag because browsers ignore the rule against framing there.
+
+**Cost:** Adding any outside service means changing the policy first. The headers have to be copied to the host by hand.
+
+**Reconsider when:** A host is chosen. Then generate its header file from `securityHeaders.ts` during the build.
+
+## 17. All tabs share one session
+
+**Decision:** Tabs tell each other about sign-in and sign-out through the browser's `BroadcastChannel`. The message says only what happened; each tab then asks the backend who is signed in. Requests that started in an earlier session are dropped.
+
+**Why:** The refresh cookie is shared by all tabs, but each tab remembers its own user. Without this, a tab could show one person while acting as another.
+
+**Cost:** Signing in in one tab reloads the data of the others. Very old browsers don't have the channel; there, a tab notices at its next request.
+
+## 18. Tests run the real app, and lint guards the risky parts
+
+**Decision:** Vitest and React Testing Library open the whole app against a fake backend and use it like a visitor would. ESLint checks hooks and blocks raw HTML, `eval` and browser storage. `check-structure.mjs` keeps checking the import rules.
+
+**Why:** Session problems appear between the parts: page, request code and cookie. Testing one function at a time would miss them.
+
+**Cost:** The fake backend has to follow the real one. Vitest 4 and jsdom 26 are the newest that run on Node 21; jsdom has a known problem that affects only tests, described in [docs/SECURITY.md](docs/SECURITY.md#risks-that-remain).
+
+**Reconsider when:** Everyone is on Node 22 or later. Then update jsdom, Vitest and ESLint together with Vite.
+
 ## Open questions
 
 - **Pricing:** The Free and Pro prices, limits and features on the website are placeholders.
 - **Dashboard:** Which figures matter most to customers? The current set is a first proposal.
-- **Sign-up:** The backend lets only the main admin create users (`POST /users`), so the public sign-up page can't work with it. Either remove the page and let the admin add users from the dashboard, or add a public sign-up endpoint.
+- **Sign-up:** The backend lets only the main admin create users (`POST /users`), so the public sign-up page can't work with it. The page is off for now ([#15](#15-screens-without-a-backend-are-switched-off)). Either remove it and let the admin add users from the dashboard, or add a public sign-up endpoint.
 - **Backend:** Login, refresh, logout and current user are connected. The rest still needs endpoints; see the README.
 - **Return to the page you wanted:** Signing in always leads to `/dashboard`, even if you first opened another protected page. This matters once there are more pages.
-- **Automated tests:** None are in the repo yet. The flows were checked in Chrome with temporary scripts. Safari, Firefox, real phones and screen readers haven't been tested.
-- **Hosting:** Not chosen. It must serve `index.html` for unknown paths.
+- **Browser tests:** The tests in the repo run without a real browser. The flows were also checked in Chrome with temporary scripts. Firefox, real phones and screen readers haven't been tested, and Safari only in part.
+- **Hosting:** Not chosen. It must serve `index.html` for unknown paths and send the [security headers](docs/SECURITY.md#set-up-hosting).

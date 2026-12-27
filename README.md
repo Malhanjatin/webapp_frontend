@@ -1,19 +1,20 @@
 # PayOpps frontend
 
-The web app for PayOpps, a subscription management platform: plans, recurring payments and webhooks. So far it covers accounts: signing up, signing in, verifying an email address and resetting a password. After signing in, people reach a dashboard that shows sample data until the backend is ready.
+The web app for PayOpps, a subscription management platform: plans, recurring payments and webhooks. So far it covers signing in. Sign-up, email verification and password reset are built but switched off until the backend supports them. After signing in, people reach a dashboard that shows sample data until the backend is ready.
 
 | Part | Status |
 | --- | --- |
-| Sign-in, with an optional emailed code | Done |
-| Sign-in with Google and Apple | Buttons done. Needs the backend; the mock signs in directly |
-| Sign-up and email verification | Done |
-| Password reset | Done |
+| Sign-in | Done, connected to the backend |
+| Emailed sign-in codes | Built, switched off. Needs the backend |
+| Sign-in with Google and Apple | Buttons built, switched off. Needs the backend |
+| Sign-up and email verification | Built, switched off. Needs the backend |
+| Password reset | Built, switched off. Needs the backend |
 | Public website: features, pricing, how it works | Done. Prices and plan limits are placeholders |
 | Dashboard: KPIs, revenue chart, payments, clients, webhooks | Design done, with sample data. Creating a client works until you reload |
 | Separate pages for clients, payments, webhooks, plans and subscriptions | Not started |
-| Backend | Not in this repo. A built-in mock stands in for it |
+| Backend | Not in this repo. A built-in mock can stand in for it during development |
 
-Built with React, TypeScript and Vite. The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md).
+Built with React, TypeScript and Vite. The reasons behind the main choices are in [DECISIONS.md](DECISIONS.md), and what protects it is in [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Run it
 
@@ -23,14 +24,24 @@ cp .env.example .env.development.local   # turns the mock on for development
 npm run dev
 ```
 
-`npm run build` checks the structure and types, then writes `dist/`. Vite 6 supports Node 18, 20 and 22+.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm test` | Tests in `src/test/`. They run the real pages against a fake backend, and real builds |
+| `npm run lint` | Finds common mistakes and unsafe code |
+| `npm run build` | Checks the structure, types and security settings, then writes `dist/` |
+| `npm run preview` | Serves `dist/` with the security headers |
+
+Use Node 20 or 22+. Node 21 works, but shows warnings. If installing a new version of Vitest fails with `edgesOut`, add `--legacy-peer-deps`: it is a bug in npm.
 
 | Variable | Purpose |
 | --- | --- |
 | `VITE_USE_MOCK` | `true` uses the mock. Anything else uses the real backend. |
-| `VITE_API_BASE_URL` | Prefix for every request. Default `/v1`. |
+| `VITE_API_BASE_URL` | Prefix for every request. Default `/v1`. A build accepts only `https://` addresses or a path. |
 
-Keep the mock setting in `.env.development.local`, as above. `npm run build` ignores that file, so production builds use the real backend.
+Both are visible to every visitor, so never put a secret in a `VITE_` variable.
+
+Keep the mock setting in `.env.development.local`, as above. `npm run build` ignores that file, and fails if the mock is turned on in any other way.
 
 Brand name, headline, tagline and an optional image to replace the animated dunes are in `src/config/site.ts`.
 
@@ -39,7 +50,7 @@ Brand name, headline, tagline and an optional image to replace the animated dune
 ```
 src/
   main.tsx             Starts the app
-  config/              Settings: env.ts (.env values), paths.ts (every URL), site.ts (brand text)
+  config/              Settings: env.ts (.env values), paths.ts (every URL), screens.ts (which screens are on), site.ts (brand text)
   app/                 Joins the features together
     AppRoutes.tsx      All routes, and which ones need a signed-in user
     ErrorBoundary.tsx  Message shown if a page crashes
@@ -58,8 +69,11 @@ src/
     api/               client.ts (requests), session.ts (tokens), errors.ts
     components/  contexts/  hooks/  utils/
     styles/            One file per component, listed in index.css
+  test/                Tests, and the fake backend they use
 scripts/
   check-structure.mjs  Enforces the rules below
+  secureBuild.ts       Stops an unsafe build
+  securityHeaders.ts   Headers the host must send
 ```
 
 Every feature uses the same folder names, and has only the ones it needs:
@@ -158,6 +172,8 @@ Only `auth` talks to the backend. `clients`, `payments`, `plans`, `revenue` and 
 | `/product`, `/features`, `/pricing`, `/how-it-works` | Public website, opened at that section | |
 | `/dashboard` | Dashboard | Signed in |
 
+The addresses from `/login/otp` to `/reset-password/done` in this table lead to `/login` while their screen is off, which is the default. `src/config/screens.ts` is the only place that switches them; links and buttons follow it. Switch one on only when the backend has its endpoints.
+
 Opening a page without what it needs redirects to the start of that flow. The steps keep their data in memory, so a reload partway through starts the flow again.
 
 ## Components
@@ -210,7 +226,7 @@ If a second feature needs a component that belongs to one feature, move it to `s
 
 ### Change the website
 
-Each section's text is at the top of its file in `src/features/landing/components/`. Before launch, replace the placeholder prices, limits and plan features in `Pricing.tsx`, and add addresses to the links marked "Soon" in `SiteFooter.tsx`. The email box in the footer opens sign-up with the address filled in; it isn't a newsletter.
+Each section's text is at the top of its file in `src/features/landing/components/`. Before launch, replace the placeholder prices, limits and plan features in `Pricing.tsx`, and add addresses to the links marked "Soon" in `SiteFooter.tsx`. "Get Started" buttons and the email box in the footer open sign-up when it is on, and sign-in otherwise. The address is filled in; it isn't a newsletter.
 
 ### Build a form
 
@@ -240,6 +256,8 @@ Plain CSS. Colours are variables in `src/shared/styles/tokens.css`. Each shared 
 
 ## Mock accounts
 
+Codes, sign-up and password reset also need their screens switched on in `src/config/screens.ts`. Don't commit that change; a test checks that they are off.
+
 Any valid email and password signs in, except:
 
 | Input | Result |
@@ -268,9 +286,9 @@ These endpoints exist in the backend:
 | `GET /auth/me` | access token | 200: `{ user }` |
 | `POST /users` | main admin's access token, `name, email, password` | 201: user |
 
-**Sign-up doesn't work with the real backend.** Only the main admin can create users, and the public `/register` page has no admin token. Never put one in the frontend: anyone could read it. What to do with the page is an open question in [DECISIONS.md](DECISIONS.md).
+**Sign-up is off because it can't work with the real backend.** Only the main admin can create users, and the public `/register` page has no admin token. Never put one in the frontend: anyone could read it. What to do with the page is an open question in [DECISIONS.md](DECISIONS.md).
 
-Email verification, password reset, login codes, and Google and Apple sign-in have no confirmed endpoints yet. Their paths are placeholders, and the pages say "This isn't available yet" when the route is missing.
+Email verification, password reset, login codes, and Google and Apple sign-in have no confirmed endpoints yet. Their paths are placeholders, and their screens are off.
 
 All auth paths are in `src/features/auth/api/endpoints.ts`; no other file contains them.
 
@@ -307,15 +325,18 @@ The client IDs and secrets stay on the backend; the frontend needs none. You cre
 
 ### What the backend must handle
 
+What has to change in the backend before going live is listed in [docs/SECURITY.md](docs/SECURITY.md#what-the-backend-must-do). In general:
+
 - **Refresh token:** set it as an `httpOnly`, `Secure`, `SameSite` cookie, and protect the refresh endpoint against CSRF. The access token is held in memory only.
 - **Forgot password:** return the same status, body and timing for unknown emails. The UI hides any difference, but the network response is still visible to the visitor.
 - **Codes and passwords:** enforce expiry, attempt limits and password rules on the server. The strength meter is only a guide.
 - **Another origin:** if the API is on a different origin in production, allow credentials in CORS for this site's exact origin.
 
-Hosting needs a fallback to `index.html` for unknown paths, so that a reload on `/register` works.
+Hosting needs a fallback to `index.html` for unknown paths, so that a reload on `/dashboard` works. It also has to send the [security headers](docs/SECURITY.md#set-up-hosting).
 
 ## Things to know before changing the code
 
 - **Calling your own endpoints:** use `authedRequest` from `@/shared/api`. It adds the access token and refreshes it on a 401; parallel requests share one refresh.
+- **After signing in or out:** call `signedIn` or `signedOut` from `useAuth`, not `setUser`. They also tell the other open tabs.
 - **Data between steps:** email, challenge and reset token live in `src/features/auth/contexts/AuthProvider.tsx`. Clear them on the destination page, never next to `navigate()`. Otherwise the old page renders once without its data and its guard redirects.
 - **The left panel:** `AuthLayout` stays mounted across routes. Moving `ScenePanel` into a page would restart the animation on every navigation.
