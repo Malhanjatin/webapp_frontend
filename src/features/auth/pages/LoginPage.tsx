@@ -1,3 +1,4 @@
+/** /login: signing in. */
 import { useEffect } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Field, PasswordField } from '@/shared/components/Field'
@@ -13,6 +14,12 @@ import { authApi } from '../api'
 import { SocialSignIn } from '../components/SocialSignIn'
 import { useAuth } from '../contexts/AuthProvider'
 
+/**
+ * Email and password. Someone who is already signed in goes to the dashboard.
+ *
+ * Attack: a link such as /login?next=https://evil.example sending people to a fake site after sign-in.
+ * The destination is always fixed here and never read from the address.
+ */
 export function LoginPage() {
   const navigate = useNavigate()
   const { user, signedIn, flow, startFlow } = useAuth()

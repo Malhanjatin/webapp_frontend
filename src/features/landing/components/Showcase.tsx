@@ -1,3 +1,4 @@
+/** Features section of the website. */
 import '../styles/showcase.css'
 import type { ReactNode } from 'react'
 import { site } from '@/config/site'
@@ -12,6 +13,11 @@ import { SectionHeading } from './SectionHeading'
 
 const nothing = () => {}
 
+/**
+ * Tiles that show the product with its real dashboard cards.
+ *
+ * @param props.clients - Sample clients that fill the cards.
+ */
 export function Showcase({ clients }: { clients: Client[] }) {
   const failed = clients.find((client) => client.status === 'past_due')
   return (
@@ -69,6 +75,7 @@ interface TileProps {
   children: ReactNode
 }
 
+/** One tile: a picture that can't be clicked, a title and a text. */
 function Tile({ title, text, overlay, children }: TileProps) {
   return (
     <article className="tile site-card">

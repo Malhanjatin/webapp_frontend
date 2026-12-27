@@ -1,3 +1,4 @@
+/** "How it works" section of the website. */
 import '../styles/steps.css'
 import { SectionHeading } from './SectionHeading'
 
@@ -8,6 +9,7 @@ const STEPS = [
   { title: 'Grow', text: 'Watch renewals come in and follow up on the ones that don’t.' },
 ]
 
+/** Numbered steps from setting up plans to getting paid. */
 export function Steps() {
   return (
     <section className="steps" id="how-it-works">

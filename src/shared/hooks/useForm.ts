@@ -1,3 +1,4 @@
+/** Form behaviour, in one place so every form acts the same. */
 import { type FormEvent, useContext, useEffect, useRef, useState } from 'react'
 import { toApiError } from '@/shared/api'
 import { GlowContext } from '@/shared/components/Glow'
@@ -21,6 +22,13 @@ interface Options<V, R> {
   secrets?: (keyof V)[]
 }
 
+/**
+ * Runs a form: validation, submitting, server errors, focus on the first invalid field, and the glow's
+ * colour. The README shows an example.
+ *
+ * @param options - Start values, checks, the request, and what to do on success.
+ * @returns Values, submit and setValue, plus props to spread into the form, its fields and SubmitRow.
+ */
 export function useForm<V extends Record<string, string>, R>(options: Options<V, R>) {
   const [values, setValues] = useState(options.initial)
   const [errors, setErrors] = useState<Errors<V>>({})
@@ -54,12 +62,19 @@ export function useForm<V extends Record<string, string>, R>(options: Options<V,
     form?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
   }, [failures])
 
+  /** Shows errors, and moves to the first one after they have rendered. */
   function fail(nextErrors: Errors<V>, message?: string) {
     setErrors(nextErrors)
     setFormError(message)
     setFailures((count) => count + 1)
   }
 
+  /**
+   * Checks the values and runs the action. Ignored while one is running or while waiting after a rate
+   * limit.
+   *
+   * @param override - Values newer than the state, such as a code that was just completed.
+   */
   async function submit(override?: Partial<V>) {
     if (busy.current || cooldown.left > 0) return
     const input = { ...values, ...override }
@@ -97,6 +112,7 @@ export function useForm<V extends Record<string, string>, R>(options: Options<V,
     }
   }
 
+  /** Changes one value and clears its error. */
   function setValue(name: keyof V, value: string) {
     setValues((now) => ({ ...now, [name]: value }))
     setErrors((now) => ({ ...now, [name]: undefined }))

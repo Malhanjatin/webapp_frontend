@@ -1,3 +1,5 @@
+/** Bottom of every form. */
+
 interface SubmitRowProps {
   children: string
   submitting: boolean
@@ -6,6 +8,12 @@ interface SubmitRowProps {
   error?: string
 }
 
+/**
+ * Form error message and submit button, with loading and "Try again in 12s" states. Spread
+ * form.submitProps into it.
+ *
+ * @param props.children - Text of the button.
+ */
 export function SubmitRow({ children, submitting, retryIn, error }: SubmitRowProps) {
   return (
     <div className="submit-row">

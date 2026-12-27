@@ -1,3 +1,4 @@
+/** Closing numbers of the dashboard. */
 import '../styles/highlights.css'
 import type { Client } from '@/features/clients'
 import { revenueByMonth } from '@/features/revenue'
@@ -6,7 +7,7 @@ import { CountUp } from '@/shared/components/CountUp'
 import { money } from '@/shared/utils/money'
 import { total } from '@/shared/utils/total'
 
-/** The row of large serif numbers under the cards. */
+/** The row of large serif numbers under the cards, calculated from the clients. */
 export function Highlights({ clients }: { clients: Client[] }) {
   const months = revenueByMonth(2026, clients).map(total)
   const items = [

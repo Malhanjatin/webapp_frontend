@@ -1,3 +1,7 @@
+/**
+ * A fake backend for development, so screens can be built before their endpoints exist. Builds never
+ * contain it; see scripts/secureBuild.ts.
+ */
 import { ApiError } from '@/shared/api'
 import type { AuthApi, CodeInput, User } from './types'
 
@@ -5,8 +9,10 @@ const VALID_CODE = '123456'
 const LATENCY_MS = 700
 
 /**
- * In-memory stand-in for the backend. State is lost on reload, session included.
- * See the README for the special email addresses and passwords.
+ * Creates an in-memory stand-in for the backend. State is lost on reload, session included. See the
+ * README for the special email addresses and passwords.
+ *
+ * @returns The same interface as the real backend.
  */
 export function createMockApi(): AuthApi {
   const names = new Map<string, string>()
@@ -18,17 +24,20 @@ export function createMockApi(): AuthApi {
 
   const wait = () => new Promise<void>((resolve) => setTimeout(resolve, LATENCY_MS))
 
+  /** Remembers which email a new code belongs to, and returns the code's id. */
   const issueChallenge = (email: string) => {
     const challengeId = `mock-challenge-${nextId++}`
     challenges.set(challengeId, email)
     return { challengeId }
   }
 
+  /** Makes this email the signed-in user and returns it. */
   const signIn = (email: string): User => {
     session = { id: `mock-${email}`, email, name: names.get(email) ?? email.split('@')[0] ?? email }
     return session
   }
 
+  /** Checks a code and uses it up. Returns the email it was sent to, or throws ApiError. */
   const redeem = async ({ challengeId, code }: CodeInput): Promise<string> => {
     await wait()
     const email = challenges.get(challengeId)
@@ -41,6 +50,7 @@ export function createMockApi(): AuthApi {
     return email
   }
 
+  /** Replaces a code request with a new one and returns its id. */
   const resend = async ({ challengeId }: { challengeId: string }) => {
     await wait()
     const email = challenges.get(challengeId)

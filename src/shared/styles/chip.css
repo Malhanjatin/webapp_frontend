@@ -1,3 +1,5 @@
+/* Small coloured labels, such as "Paid". */
+
 .chip {
   display: inline-flex;
   align-items: center;

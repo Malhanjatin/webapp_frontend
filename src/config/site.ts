@@ -1,3 +1,5 @@
+/** Brand name and slogans, in one place so they can be changed without touching components. */
+
 interface SiteConfig {
   brand: string
   /** Shown on the left panel, one entry per line. The second line gets the gradient. */

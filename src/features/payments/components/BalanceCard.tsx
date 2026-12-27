@@ -1,3 +1,4 @@
+/** Money available for payout. */
 import '../styles/balance.css'
 import { useState } from 'react'
 import { Card } from '@/shared/components/Card'
@@ -6,6 +7,11 @@ import { CalendarIcon, ClockIcon, EyeIcon, PlusIcon, WalletIcon, WebhookIcon } f
 import { moneyExact } from '@/shared/utils/money'
 import { BALANCE } from '../api'
 
+/**
+ * Balance with a button to hide it, the next payout, and two shortcuts.
+ *
+ * @param props.onCreateClient - Called by "Create client".
+ */
 export function BalanceCard({ onCreateClient }: { onCreateClient: () => void }) {
   const [hidden, setHidden] = useState(false)
   return (

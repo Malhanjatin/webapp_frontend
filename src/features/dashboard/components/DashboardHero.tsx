@@ -1,3 +1,4 @@
+/** Welcome headline of the dashboard. */
 import '../styles/hero.css'
 import { useContext } from 'react'
 import { createPortal } from 'react-dom'
@@ -5,7 +6,11 @@ import { site } from '@/config/site'
 import { ArrowRightIcon } from '@/shared/components/Icons'
 import { HeroSlotContext } from '@/shared/contexts/heroSlot'
 
-/** The large headline above the dashboard frame. */
+/**
+ * The large headline above the dashboard frame. AppLayout provides the place for it.
+ *
+ * @param props.onCreateClient - Called by its button.
+ */
 export function DashboardHero({ onCreateClient }: { onCreateClient: () => void }) {
   const slot = useContext(HeroSlotContext)
   if (!slot) return null

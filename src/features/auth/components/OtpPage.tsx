@@ -1,3 +1,4 @@
+/** The "enter your code" step. Sign-in, email verification and password reset share it. */
 import type { ReactNode } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Page } from '@/shared/components/Page'
@@ -23,13 +24,17 @@ interface OtpPageProps<R> {
   onVerified: (result: R) => void
 }
 
-/** Asks for an emailed code. Each flow configures it in its own page. */
+/**
+ * Asks for an emailed code. Each flow configures it in its own page. Without a challenge for this
+ * purpose it goes to startPath, so one flow's code can't open another's page.
+ */
 export function OtpPage<R>(props: OtpPageProps<R>) {
   const { flow } = useAuth()
   if (flow.purpose !== props.purpose || !flow.challengeId) return <Navigate to={props.startPath} replace />
   return <OtpForm {...props} challengeId={flow.challengeId} email={flow.email} />
 }
 
+/** The form itself, once there is a challenge. A new code replaces the challenge. */
 function OtpForm<R>(props: OtpPageProps<R> & { challengeId: string; email?: string }) {
   const { challengeId, email, verify, resend, onVerified } = props
   const { updateFlow } = useAuth()

@@ -1,3 +1,4 @@
+/** Keeps visitors out of signed-in pages, and restores the session after a reload. */
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, Outlet } from 'react-router-dom'
 import { toApiError } from '@/shared/api'
@@ -7,7 +8,14 @@ import { paths } from '@/config/paths'
 import { authApi } from '../api'
 import { useAuth } from '../contexts/AuthProvider'
 
-/** Route guard: everything nested inside it can rely on a signed-in user. */
+/**
+ * Route guard: everything nested inside it can rely on a signed-in user.
+ *
+ * It decides what to show, not what is allowed. The backend checks every request, so getting past this
+ * guard in the browser shows an empty frame, not data.
+ *
+ * @returns The nested page, a redirect to sign-in, or the state of the session check.
+ */
 export function RequireAuth() {
   const { user, setUser, clearFlow } = useAuth()
   const [error, setError] = useState<string>()

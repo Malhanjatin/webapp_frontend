@@ -1,3 +1,4 @@
+/** Who is signed in, and the data passed between the steps of a flow. Memory only: a reload clears it. */
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { authApi, type User } from '../api'
 import { onOtherTabChange, tellOtherTabs } from '../utils/otherTabs'
@@ -37,6 +38,7 @@ interface AuthState {
 
 const AuthContext = createContext<AuthState | null>(null)
 
+/** Holds the signed-in user and the data of the current flow, for everything inside it. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>()
   const [flow, startFlow] = useState<Flow>({})
@@ -72,6 +74,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext value={value}>{children}</AuthContext>
 }
 
+/**
+ * Reads the state above. For auth code only; other features use useUser.
+ *
+ * @throws Error outside AuthProvider.
+ */
 export function useAuth(): AuthState {
   const state = useContext(AuthContext)
   if (!state) throw new Error('useAuth must be used inside AuthProvider')

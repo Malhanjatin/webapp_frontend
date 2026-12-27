@@ -1,5 +1,7 @@
-// Fails the build when code breaks the separation rules in the README ("Structure").
-// Run it alone with: npm run check
+/**
+ * Fails the build when code breaks the separation rules in the README ("Structure").
+ * Run it alone with: npm run check
+ */
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, posix, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,12 +17,24 @@ const files = readdirSync(SRC, { recursive: true })
   .map((file) => file.split(sep).join('/'))
   .filter((file) => /\.(tsx?|css)$/.test(file))
 
-/** 'features/auth/api/http' -> { layer: 'features', feature: 'auth', inside: true } */
+/**
+ * Finds which part of src a path belongs to: 'features/auth/api/http' -> { layer: 'features', feature:
+ * 'auth', inside: true }.
+ *
+ * @param path - Path below src.
+ * @returns The layer, and for a feature its name and whether the path is private to it.
+ */
 function locate(path) {
   const [layer, feature, ...rest] = path.split('/')
   return layer === 'features' ? { layer, feature, inside: rest.length > 0 && rest.join('/') !== 'index' } : { layer }
 }
 
+/**
+ * Lists the project files a file imports.
+ *
+ * @param file - Path below src.
+ * @returns Paths below src, without extensions. Packages are left out.
+ */
 function importsOf(file) {
   const code = readFileSync(join(SRC, file), 'utf8')
   const found = code.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|@import\s+)['"]([^'"]+)['"]/g)
@@ -54,7 +68,13 @@ for (const file of files) {
   }
 }
 
-/** Two features that need each other can't be changed or removed separately. */
+/**
+ * Looks for features that need each other. Such features can't be changed or removed separately.
+ *
+ * @param feature - Where to start.
+ * @param trail - Features visited so far.
+ * @returns The circle as a list of names, or undefined.
+ */
 function findCycle(feature, trail = []) {
   if (trail.includes(feature)) return [...trail.slice(trail.indexOf(feature)), feature]
   for (const next of uses.get(feature) ?? []) {

@@ -1,3 +1,4 @@
+/** Made-up client numbers of past months. */
 import type { Year } from './types'
 
 /** SAMPLE DATA until the backend has revenue figures. See "Replace sample data" in the README. */

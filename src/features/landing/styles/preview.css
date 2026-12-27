@@ -1,3 +1,5 @@
+/* Picture of the dashboard on the website. */
+
 .preview {
   display: grid;
   grid-template-columns: 208px minmax(0, 1fr);

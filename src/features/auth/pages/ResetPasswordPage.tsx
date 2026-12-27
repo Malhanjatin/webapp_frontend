@@ -1,3 +1,4 @@
+/** /reset-password: last step of a password reset. */
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { PasswordField } from '@/shared/components/Field'
 import { Page } from '@/shared/components/Page'
@@ -9,12 +10,18 @@ import { StrengthMeter } from '../components/StrengthMeter'
 import { newPasswordError } from '../utils/validation'
 import { useAuth } from '../contexts/AuthProvider'
 
+/** Opens the form only with a reset token from the code step; otherwise the flow starts again. */
 export function ResetPasswordPage() {
   const { resetToken } = useAuth().flow
   if (!resetToken) return <Navigate to={paths.forgotPassword} replace />
   return <ResetPasswordForm resetToken={resetToken} />
 }
 
+/**
+ * The new password, typed twice.
+ *
+ * @param props.resetToken - Proof from the code step that this person may set a password.
+ */
 function ResetPasswordForm({ resetToken }: { resetToken: string }) {
   const navigate = useNavigate()
   const { updateFlow } = useAuth()

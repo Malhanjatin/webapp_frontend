@@ -1,3 +1,4 @@
+/** Title block shared by the auth pages and the error message. */
 import { type ReactNode, useEffect, useRef } from 'react'
 import { site } from '@/config/site'
 
@@ -8,7 +9,10 @@ interface PageProps {
   children?: ReactNode
 }
 
-/** Heading block plus content. Direct children, and direct children of a form, rise in one by one. */
+/**
+ * Heading block plus content. Also sets the tab title and focuses the first field. Direct children,
+ * and direct children of a form, rise in one by one.
+ */
 export function Page({ eyebrow, title, subtitle, children }: PageProps) {
   const root = useRef<HTMLDivElement>(null)
 

@@ -1,3 +1,4 @@
+/** Made-up clients that fill the dashboard. */
 import type { Client } from './types'
 
 /** SAMPLE DATA until the backend has clients. See "Replace sample data" in the README. */

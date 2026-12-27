@@ -1,3 +1,5 @@
+/* Left panel of the auth pages. Its gradient shows when WebGL is missing. */
+
 .panel {
   position: sticky;
   top: 16px;

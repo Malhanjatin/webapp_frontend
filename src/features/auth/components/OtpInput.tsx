@@ -1,7 +1,9 @@
+/** Input for 6-digit codes. Browsers have no such control. */
 import '../styles/otp.css'
 import { type ClipboardEvent, type KeyboardEvent, useId, useRef } from 'react'
 
 const LENGTH = 6
+/** Removes everything except digits. */
 const onlyDigits = (text: string) => text.replace(/\D/g, '')
 
 interface OtpInputProps {
@@ -15,17 +17,23 @@ interface OtpInputProps {
   readOnly?: boolean
 }
 
+/**
+ * Six boxes for a code. Handles paste, arrow keys and SMS autofill, and calls onComplete when all six
+ * are filled.
+ */
 export function OtpInput({ label, name, value, onValueChange, onComplete, error, readOnly }: OtpInputProps) {
   const id = useId()
   const boxes = useRef<(HTMLInputElement | null)[]>([])
   const digits = Array.from({ length: LENGTH }, (_, i) => value[i]?.trim() ?? '')
 
+  /** Moves to a box, staying within the six. */
   const focus = (index: number) => {
     const box = boxes.current[Math.min(Math.max(index, 0), LENGTH - 1)]
     box?.focus()
     box?.select()
   }
 
+  /** Reports the new digits, and the code once it is complete. */
   const commit = (next: string[]) => {
     const code = next.map((digit) => digit || ' ').join('').trimEnd()
     onValueChange(code)
@@ -47,6 +55,7 @@ export function OtpInput({ label, name, value, onValueChange, onComplete, error,
 
   const clear = (index: number) => commit(digits.map((digit, i) => (i === index ? '' : digit)))
 
+  /** Typing or autofill in one box. */
   function handleChange(index: number, raw: string) {
     const text = onlyDigits(raw)
     const current = digits[index] ?? ''
@@ -56,6 +65,7 @@ export function OtpInput({ label, name, value, onValueChange, onComplete, error,
     else write(index, text)
   }
 
+  /** Arrow keys, Home, End and Backspace. */
   function handleKeyDown(index: number, event: KeyboardEvent) {
     const move = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: LENGTH - 1 }[event.key]
     if (move !== undefined) {

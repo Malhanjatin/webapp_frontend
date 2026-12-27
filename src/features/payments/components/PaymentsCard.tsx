@@ -1,3 +1,4 @@
+/** Which clients have paid this month. */
 import '../styles/payments.css'
 import { useState } from 'react'
 import type { Client } from '@/features/clients'
@@ -9,7 +10,12 @@ import { total } from '@/shared/utils/total'
 
 type Filter = 'all' | 'paid' | 'failed'
 
-/** This month's charges, one per paying client. */
+/**
+ * This month's charges, one per paying client, with a paid/failed filter.
+ *
+ * @param props.clients - All clients. Trials aren't charged, so they are left out.
+ * @param props.search - Whether a client fits the search. It filters the list, not the totals.
+ */
 export function PaymentsCard({ clients, search }: { clients: Client[]; search: (client: Client) => boolean }) {
   const [filter, setFilter] = useState<Filter>('all')
   const charged = clients.filter((client) => client.status !== 'trial')

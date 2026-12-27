@@ -1,3 +1,4 @@
+/** Revenue through the year. */
 import '../styles/revenue-history.css'
 import { type CSSProperties, useState } from 'react'
 import type { Client } from '@/features/clients'
@@ -9,6 +10,7 @@ import { total } from '@/shared/utils/total'
 import { type Year, YEARS } from '../api'
 import { MONTHS, revenueByMonth } from '../utils/revenueByMonth'
 
+/** Stacked bars by plan with a tooltip and a year filter. "Show table" gives the same numbers as text. */
 export function RevenueHistory({ clients }: { clients: Client[] }) {
   const [year, setYear] = useState<Year>(2026)
   const [pointed, setPointed] = useState<number>()

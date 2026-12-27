@@ -1,3 +1,4 @@
+/** Addresses of the website. */
 import { Route } from 'react-router-dom'
 import { paths, sectionPaths } from '@/config/paths'
 import { LandingPage } from './pages/LandingPage'

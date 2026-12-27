@@ -1,3 +1,4 @@
+/** /dashboard: the first page after signing in. */
 import '../styles/dashboard.css'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { site } from '@/config/site'
@@ -25,8 +26,10 @@ export function DashboardPage() {
   }, [])
 
   const query = useContext(SearchContext).trim().toLowerCase()
+  /** Whether a client fits the text typed in the top bar. */
   const matches = (client: Client) => `${client.name} ${client.email}`.toLowerCase().includes(query)
 
+  /** Adds the client and says so at the bottom of the screen. */
   function createClient(input: NewClient) {
     addClient(input)
     setToast(`${input.name} was added to your clients.`)

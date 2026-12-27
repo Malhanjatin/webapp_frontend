@@ -1,3 +1,4 @@
+/** Starts the app: loads the fonts and shared styles, then puts App into the page. */
 import '@fontsource-variable/inter'
 import '@fontsource-variable/inter/wght-italic.css'
 import '@fontsource/instrument-serif/400.css'

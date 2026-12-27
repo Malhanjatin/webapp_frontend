@@ -1,9 +1,13 @@
+/** Frame of all sign-in and account pages. */
 import '../styles/forms.css'
 import { Outlet, useLocation } from 'react-router-dom'
 import { GlowArea } from '@/shared/components/Glow'
 import { ScenePanel } from './ScenePanel'
 
-/** Stays mounted for every route, so the panel never restarts. */
+/**
+ * The animated panel on the left and the page's form on the right. Stays mounted for every auth route,
+ * so the panel never restarts.
+ */
 export function AuthLayout() {
   const { pathname } = useLocation()
   return (

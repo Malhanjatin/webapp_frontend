@@ -1,3 +1,4 @@
+/** First section of the website. */
 import '../styles/hero.css'
 import { Link } from 'react-router-dom'
 import { getStartedPath } from '@/config/screens'
@@ -12,6 +13,7 @@ interface HeroProps {
   titleAs?: 'h1' | 'h2'
 }
 
+/** Headline, introduction, button and a picture of the dashboard. */
 export function Hero({ clients, titleAs: Title = 'h1' }: HeroProps) {
   return (
     <section className="site-hero">

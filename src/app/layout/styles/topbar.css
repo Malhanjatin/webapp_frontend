@@ -1,3 +1,5 @@
+/* Search, bell and profile above the signed-in pages. */
+
 .topbar {
   display: flex;
   align-items: center;

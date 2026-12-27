@@ -1,3 +1,4 @@
+/** / and its section addresses: the public website. */
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { paths } from '@/config/paths'

@@ -1,9 +1,11 @@
+/** Last section of the website. */
 import '../styles/closing.css'
 import { Link } from 'react-router-dom'
 import { getStartedPath } from '@/config/screens'
 import { site } from '@/config/site'
 import { ArrowRightIcon } from '@/shared/components/Icons'
 
+/** The last section, with one more "Get Started" button. */
 export function Closing() {
   return (
     <section className="closing">

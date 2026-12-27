@@ -1,3 +1,4 @@
+/** The dashboard's panel. */
 import type { ReactNode } from 'react'
 
 interface CardProps {
@@ -10,6 +11,7 @@ interface CardProps {
   children: ReactNode
 }
 
+/** Panel with an icon, a title and optional controls. An id makes it a target for menu links. */
 export function Card({ id, title, icon, className = '', actions, children }: CardProps) {
   return (
     <section className={`card ${className}`} id={id} aria-label={title}>

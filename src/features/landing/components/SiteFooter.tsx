@@ -1,3 +1,4 @@
+/** Footer of the website. */
 import '../styles/footer.css'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -32,6 +33,10 @@ const COLUMNS: { title: string; links: { label: string; to?: string }[] }[] = [
   { title: 'Legal', links: [{ label: 'Privacy Policy' }, { label: 'Terms of Service' }] },
 ]
 
+/**
+ * Email box, link columns and the back-to-top button. The box opens sign-in or sign-up; it isn't a
+ * newsletter.
+ */
 export function SiteFooter() {
   const signUp = useSignUp()
   const [email, setEmail] = useState('')

@@ -1,3 +1,7 @@
+/**
+ * Settings for the development server, the build and the tests. It exists to join the plugins that
+ * check the build and to pass API requests on to the backend during development.
+ */
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 import { secureBuild } from './scripts/secureBuild'

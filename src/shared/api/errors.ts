@@ -1,3 +1,5 @@
+/** The one kind of error the pages have to handle. */
+
 export type ApiErrorKind =
   | 'network'
   | 'timeout'
@@ -13,6 +15,7 @@ interface ApiErrorOptions {
   retryAfter?: number
 }
 
+/** A failed request. The message is written for the user; `kind` tells the code what happened. */
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
   readonly fieldErrors: Record<string, string>
@@ -32,6 +35,13 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Makes any failure safe to show. An unexpected one goes to the console, and the user sees a general
+ * message.
+ *
+ * @param error - Whatever was thrown.
+ * @returns An ApiError, whose message may be shown.
+ */
 export function toApiError(error: unknown): ApiError {
   if (error instanceof ApiError) return error
   console.error(error)

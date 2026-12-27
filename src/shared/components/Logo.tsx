@@ -1,3 +1,4 @@
+/** The PayOpps logo. */
 import { site } from '@/config/site'
 
 /**

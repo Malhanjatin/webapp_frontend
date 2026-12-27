@@ -1,3 +1,5 @@
+/* Rows with an icon, text and an amount. */
+
 .list {
   display: grid;
   gap: 14px;

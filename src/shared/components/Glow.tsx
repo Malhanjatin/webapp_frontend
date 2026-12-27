@@ -1,3 +1,4 @@
+/** The blue light behind the focused control on the auth pages. */
 import { createContext, type FocusEvent, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 
 export type GlowState = 'idle' | 'submitting' | 'error'
@@ -40,6 +41,7 @@ export function GlowArea({ children }: { children: ReactNode }) {
     return () => observer.disconnect()
   }, [place])
 
+  /** Moves the light to what has just received focus. */
   function handleFocus({ target: focused }: FocusEvent<HTMLElement>) {
     const lit = focused.closest<HTMLElement>('[data-glow]')
     // A focused heading means a new page: light its first control.

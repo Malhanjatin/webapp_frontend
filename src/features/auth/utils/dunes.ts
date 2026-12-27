@@ -1,3 +1,4 @@
+/** The animated dunes on the auth panel, drawn with WebGL so there is no image to download. */
 import { reducedMotion } from '@/shared/utils/motion'
 
 const FRAME_MS = 1000 / 30
@@ -58,7 +59,14 @@ const NEAR: Rgb[] = [
   [10, 13, 47], [8, 10, 41], [6, 7, 34],
 ]
 
-/** Smooth curve through the points that never overshoots them (monotone cubic). */
+/**
+ * Reads a smooth curve through points, without overshooting them (monotone cubic).
+ *
+ * @param xs - Positions of the points, ascending.
+ * @param ys - Their values.
+ * @param x - Where to read the curve.
+ * @returns The value there.
+ */
 function smooth(xs: number[], ys: number[], x: number): number {
   const last = xs.length - 1
   if (x <= xs[0]!) return ys[0]!
@@ -285,6 +293,7 @@ void main() {
 }
 `
 
+/** Compiles one shader. Returns null, with a console warning, if the GPU refuses it. */
 function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
   const shader = gl.createShader(type)
   if (!shader) return null
@@ -295,6 +304,7 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string): WebG
   return null
 }
 
+/** Uploads numbers as a texture the shader can read. */
 function addTexture(
   gl: WebGL2RenderingContext,
   slot: number,
@@ -347,7 +357,12 @@ function createRenderer(gl: WebGL2RenderingContext): ((seconds: number) => void)
   }
 }
 
-/** Draws the dunes inside `host` until the returned function is called. */
+/**
+ * Draws the dunes inside an element. Pauses in hidden tabs and stays still for reduced motion.
+ *
+ * @param host - Element to fill. Its CSS background shows when WebGL is missing.
+ * @returns A function that stops and removes the scene.
+ */
 export function startDunes(host: HTMLElement): () => void {
   // A new canvas per start: StrictMode mounts twice, and a released context can't be reused.
   const canvas = document.createElement('canvas')

@@ -1,3 +1,4 @@
+/** /forgot-password: first step of a password reset. */
 import { Link, useNavigate } from 'react-router-dom'
 import { Field } from '@/shared/components/Field'
 import { MailIcon } from '@/shared/components/Icons'
@@ -9,6 +10,10 @@ import { paths } from '@/config/paths'
 import { authApi } from '../api'
 import { useAuth } from '../contexts/AuthProvider'
 
+/**
+ * Asks for an email and requests a code. It continues in the same way whether or not the account
+ * exists.
+ */
 export function ForgotPasswordPage() {
   const navigate = useNavigate()
   const { flow, startFlow } = useAuth()

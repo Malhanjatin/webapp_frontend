@@ -1,3 +1,4 @@
+/** Addresses of the auth pages. Those without a backend yet are switched in config/screens.ts. */
 import { Navigate, Route } from 'react-router-dom'
 import { paths } from '@/config/paths'
 import { screens } from '@/config/screens'

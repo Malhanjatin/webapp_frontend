@@ -1,3 +1,4 @@
+/** Made-up endpoints and deliveries. */
 import type { Delivery, Endpoint } from './types'
 
 /** SAMPLE DATA until the backend has webhooks. See "Replace sample data" in the README. */

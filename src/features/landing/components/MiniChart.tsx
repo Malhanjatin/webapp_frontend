@@ -1,3 +1,4 @@
+/** Small revenue chart for a website tile. */
 import type { Client } from '@/features/clients'
 import { PLANS } from '@/features/plans'
 import { MONTHS, revenueByMonth } from '@/features/revenue'
@@ -9,7 +10,7 @@ import { total } from '@/shared/utils/total'
 const FIRST = 7
 const SELECTED = 9
 
-/** Five months of the revenue chart, sized for a small tile. */
+/** Five months of the revenue chart, sized for a small tile, with one month's numbers beside it. */
 export function MiniChart({ clients }: { clients: Client[] }) {
   const months = revenueByMonth(2026, clients)
   const shown = months.slice(FIRST)

@@ -1,3 +1,4 @@
+/** Top of the signed-in pages. What is typed in its search box reaches pages through SearchContext. */
 import './styles/topbar.css'
 import { useEffect, useRef } from 'react'
 import { useUser } from '@/features/auth'
@@ -5,6 +6,12 @@ import { BellIcon, SearchIcon } from '@/shared/components/Icons'
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent)
 
+/**
+ * Search box, alert bell and the user's name. Needs a signed-in user.
+ *
+ * @param props.search - Text in the search box.
+ * @param props.onSearch - Called with the new text on every change.
+ */
 export function TopBar({ search, onSearch }: { search: string; onSearch: (text: string) => void }) {
   const user = useUser()
   const searchBox = useRef<HTMLInputElement>(null)

@@ -1,3 +1,4 @@
+/** The picture and slogan beside the auth forms. */
 import '../styles/scene.css'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -6,6 +7,7 @@ import { site } from '@/config/site'
 import { Logo } from '@/shared/components/Logo'
 import { startDunes } from '../utils/dunes'
 
+/** The left panel: the dunes (or site.panelImage), the logo and the tagline. */
 export function ScenePanel() {
   const scene = useRef<HTMLDivElement>(null)
 

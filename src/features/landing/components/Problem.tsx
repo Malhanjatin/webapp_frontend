@@ -1,3 +1,4 @@
+/** "The problem" section of the website. */
 import '../styles/problem.css'
 import { type Problem as ProblemName, ProblemIcon } from './ProblemIcon'
 import { SectionHeading } from './SectionHeading'
@@ -25,6 +26,7 @@ const PROBLEMS: { icon: ProblemName; title: string; text: string }[] = [
   },
 ]
 
+/** The problems the product solves, as a list of cards. */
 export function Problem() {
   return (
     <section className="problem" id="product">

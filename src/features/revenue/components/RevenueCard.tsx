@@ -1,3 +1,4 @@
+/** The dashboard's most important numbers. */
 import '../styles/revenue-card.css'
 import type { Client } from '@/features/clients'
 import { planOf } from '@/features/plans'
@@ -8,6 +9,7 @@ import { money } from '@/shared/utils/money'
 import { total } from '@/shared/utils/total'
 import { revenueByMonth } from '../utils/revenueByMonth'
 
+/** This month's revenue, how it changed, key numbers, and a notice about a failed payment. */
 export function RevenueCard({ clients }: { clients: Client[] }) {
   const months = revenueByMonth(2026, clients).map(total)
   const revenue = months[11]!

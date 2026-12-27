@@ -1,3 +1,4 @@
+/** Text and password inputs for every form. */
 import { type ReactNode, useId, useState } from 'react'
 import { EyeIcon, LockIcon } from './Icons'
 
@@ -20,6 +21,7 @@ interface FieldProps {
   children?: ReactNode
 }
 
+/** Label, icon, input and error message, linked for screen readers. Spread form.field(name) into it. */
 export function Field(props: FieldProps) {
   const { label, icon, value, onValueChange, error, type = 'text', initialFocus, action, children, ...input } = props
   const id = useId()
@@ -52,6 +54,7 @@ export function Field(props: FieldProps) {
   )
 }
 
+/** Field for a password, with a show/hide button. */
 export function PasswordField(props: Omit<FieldProps, 'type' | 'icon' | 'action'>) {
   const [visible, setVisible] = useState(false)
   return (

@@ -1,3 +1,4 @@
+/** The dashboard's client list. */
 import '../styles/clients.css'
 import type { ReactNode } from 'react'
 import { planOf } from '@/features/plans'
@@ -20,6 +21,7 @@ interface ClientsCardProps {
   onCreateClient: () => void
 }
 
+/** Table of clients with plan, status and price, filtered by the search. */
 export function ClientsCard({ clients, search, newestId, onCreateClient }: ClientsCardProps) {
   const shown = clients.filter(search)
   return (

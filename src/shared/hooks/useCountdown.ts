@@ -1,6 +1,12 @@
+/** Waiting times, for resending codes and rate limits. */
 import { useCallback, useEffect, useState } from 'react'
 
-/** Counts whole seconds down to 0. Based on the clock, so background tabs stay correct. */
+/**
+ * Counts whole seconds down to 0. Based on the clock, so background tabs stay correct.
+ *
+ * @param initialSeconds - Where to start. 0 waits for start().
+ * @returns The seconds left, and start(seconds) to begin again.
+ */
 export function useCountdown(initialSeconds = 0) {
   const [now, setNow] = useState(() => Date.now())
   const [deadline, setDeadline] = useState(now + initialSeconds * 1000)

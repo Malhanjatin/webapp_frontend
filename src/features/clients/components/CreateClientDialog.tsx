@@ -1,3 +1,4 @@
+/** Creating a client. */
 import '../styles/create-client.css'
 import { type PlanId, PLANS } from '@/features/plans'
 import { Dialog } from '@/shared/components/Dialog'
@@ -14,6 +15,11 @@ interface CreateClientFormProps {
   onCreate: (client: NewClient) => void
 }
 
+/**
+ * Window with the form for a new client.
+ *
+ * @param props.onClose - Called once the window has closed.
+ */
 export function CreateClientDialog({ onClose, ...props }: CreateClientFormProps & { onClose: () => void }) {
   return (
     <Dialog title="Create a client" onClose={onClose}>
@@ -22,6 +28,7 @@ export function CreateClientDialog({ onClose, ...props }: CreateClientFormProps 
   )
 }
 
+/** The form. Refuses an email that is already in the list, then creates the client and closes. */
 function CreateClientForm({ existing, onCreate, close }: CreateClientFormProps & { close: () => void }) {
   const form = useForm({
     initial: { name: '', email: '', plan: 'growth' },

@@ -1,3 +1,7 @@
+/**
+ * The auth API for the real backend. It exists to turn the server's responses into what the pages
+ * expect, so a change on the server needs a change only here.
+ */
 import {
   ApiError,
   apiUrl,
@@ -23,13 +27,29 @@ setRefreshHandler(async () => {
   return body.accessToken
 })
 
-/** Reads { user } from a response. The pages rely on these fields, so a missing one is an error here. */
+/**
+ * Reads { user } from a response. The pages rely on these fields, so a missing one is an error here.
+ *
+ * The role is left out on purpose. The backend checks it on every request; hiding a button in the
+ * browser protects nothing.
+ *
+ * @param body - The response body.
+ * @returns The user.
+ * @throws ApiError if a field is missing.
+ */
 function readUser(body: { user?: Partial<User> } | undefined): User {
   const { id, name, email } = body?.user ?? {}
   if (!id || !name || !email) throw unexpectedResponse()
   return { id, name, email }
 }
 
+/**
+ * Starts the session from a successful sign-in.
+ *
+ * @param body - Response with the access token and the user.
+ * @returns The user. The token stays in shared/api/session.ts.
+ * @throws ApiError if either is missing.
+ */
 function signIn(body: AuthenticatedBody | undefined): User {
   const user = readUser(body)
   if (!body?.accessToken) throw unexpectedResponse()
@@ -39,7 +59,14 @@ function signIn(body: AuthenticatedBody | undefined): User {
 
 // ---------------------------------------------------------- error adjustment
 
-/** Shows a refusal under the given field when the server didn't name one itself. */
+/**
+ * Shows a refusal under the given field when the server didn't name one itself.
+ *
+ * @param field - Name of the form field.
+ * @param message - Text to show there.
+ * @param request - The request that may be refused.
+ * @returns The result of the request.
+ */
 async function blame<T>(field: string, message: string, request: Promise<T>): Promise<T> {
   try {
     return await request
@@ -52,12 +79,19 @@ async function blame<T>(field: string, message: string, request: Promise<T>): Pr
 }
 
 const CODE_ERROR = 'That code is incorrect or has expired.'
+/** Sends a code to an endpoint. A refusal appears under the code boxes. */
 const verifyCode = <T>(path: string, input: CodeInput) => blame('code', CODE_ERROR, request<T>(path, { body: input }))
 
 /**
- * Password reset must not reveal whether an account exists, even if the
- * backend refuses unknown emails. A refusal is treated as "sent"; the
- * placeholder id then fails at the code step like any wrong code.
+ * Asks for a password reset code.
+ *
+ * Attack: finding out who has an account. A refusal is treated as "sent"; the placeholder id then
+ * fails at the code step like any wrong code.
+ *
+ * @param path - Endpoint path.
+ * @param body - What to send.
+ * @param fallbackId - The id to continue with after a refusal.
+ * @returns The challenge for the code step.
  */
 async function sendResetCode(path: string, body: unknown, fallbackId: string): Promise<Challenge> {
   try {
@@ -71,6 +105,7 @@ async function sendResetCode(path: string, body: unknown, fallbackId: string): P
 
 // ---------------------------------------------------------------------- api
 
+/** The real backend. What each method does and returns is described on AuthApi in types.ts. */
 export const httpApi: AuthApi = {
   async login(input) {
     const result = await blame(

@@ -1,9 +1,11 @@
+/** /verify-email: confirming an email address. */
 import { useNavigate } from 'react-router-dom'
 import { paths } from '@/config/paths'
 import { authApi } from '../api'
 import { OtpPage } from '../components/OtpPage'
 import { useAuth } from '../contexts/AuthProvider'
 
+/** Asks for the code sent by email and opens the confirmation. */
 export function VerifyEmailPage() {
   const navigate = useNavigate()
   const { updateFlow } = useAuth()

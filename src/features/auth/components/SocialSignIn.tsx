@@ -1,3 +1,4 @@
+/** Sign-in with Google and Apple. Off until the backend supports it; see config/screens.ts. */
 import '../styles/social.css'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -12,8 +13,10 @@ const PROVIDERS = [
   { id: 'apple', name: 'Apple', logo: <AppleLogo /> },
 ] as const
 
+/** Only providers that are switched on in config/screens.ts. */
 const available = PROVIDERS.filter(({ id }) => screens[id])
 
+/** "Continue with…" buttons. Shows nothing while every provider is off. */
 export function SocialSignIn() {
   const { signedIn } = useAuth()
   const [params] = useSearchParams()
@@ -35,6 +38,7 @@ export function SocialSignIn() {
     return () => window.removeEventListener('pageshow', reset)
   }, [])
 
+  /** Starts sign-in with one provider. Ignores clicks while one is running. */
   async function signIn(provider: SocialProvider) {
     if (inFlight.current) return
     inFlight.current = true

@@ -1,3 +1,5 @@
+/** What a plan is. */
+
 export type PlanId = 'starter' | 'growth' | 'scale'
 
 export interface Plan {

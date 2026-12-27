@@ -1,3 +1,5 @@
+/* Bar chart, its tooltip and legend. */
+
 .bars {
   --count: 12;
   position: relative;

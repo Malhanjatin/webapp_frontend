@@ -1,3 +1,7 @@
+/**
+ * Sends every request to the backend. It exists so timeouts, errors and the API address are handled
+ * once.
+ */
 import { env } from '@/config/env'
 import { ApiError } from './errors'
 
@@ -13,7 +17,14 @@ export interface RequestOptions {
   token?: string | null
 }
 
-/** For endpoints that need no access token. Use authedRequest for everything else. */
+/**
+ * Sends one request. For endpoints that need no access token; use authedRequest for everything else.
+ *
+ * @param path - Path below the API address, such as "/auth/login".
+ * @param options - Method (POST by default), JSON body and access token.
+ * @returns The JSON body, or undefined for an empty response.
+ * @throws ApiError for every kind of failure.
+ */
 export async function request<T>(path: string, { method = 'POST', body, token }: RequestOptions = {}): Promise<T> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
@@ -54,13 +65,16 @@ export async function request<T>(path: string, { method = 'POST', body, token }:
   return data as T
 }
 
+/** The error for a response that isn't in the agreed form. */
 export function unexpectedResponse(): ApiError {
   return new ApiError('server', 'The server sent an unexpected response. Please try again later.')
 }
 
 /**
- * Error body: { error: { code, message, requestId } }. For validation errors the
- * message lists the fields: "email: Invalid input; password: Too short".
+ * Turns a failed response into an ApiError. Body: { error: { code, message, requestId } }. For
+ * validation errors the message lists the fields: "email: Invalid input; password: Too short".
+ *
+ * Attack: a server message containing HTML. It stays a string, and React shows strings as plain text.
  */
 function errorFrom(response: Response, data: unknown): ApiError {
   const { status } = response
@@ -88,6 +102,7 @@ function errorFrom(response: Response, data: unknown): ApiError {
   )
 }
 
+/** Splits "email: text; password: text" into one message per field. */
 function parseFieldErrors(message: string): Record<string, string> {
   const errors: Record<string, string> = {}
   for (const part of message.split('; ')) {
@@ -97,6 +112,7 @@ function parseFieldErrors(message: string): Record<string, string> {
   return errors
 }
 
+/** Whether a value is an object whose fields can be read. */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }

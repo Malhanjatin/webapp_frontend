@@ -1,3 +1,4 @@
+/** Picture of the dashboard for the website. Real cards, so it can't go out of date. */
 import '../styles/preview.css'
 import type { Client } from '@/features/clients'
 import { BalanceCard, PaymentsCard } from '@/features/payments'

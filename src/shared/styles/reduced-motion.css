@@ -1,3 +1,5 @@
+/* Turns animation off for people who ask their system for less motion. */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

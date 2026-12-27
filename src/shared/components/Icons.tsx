@@ -1,5 +1,7 @@
+/** All line icons, drawn here so no icon package is needed. Each is named after what it shows. */
 import type { ReactNode } from 'react'
 
+/** The common frame: 24 x 24 grid, thin round lines in the text colour. Hidden from screen readers. */
 function Icon({ children }: { children: ReactNode }) {
   return (
     <svg

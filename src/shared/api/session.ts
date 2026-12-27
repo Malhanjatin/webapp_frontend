@@ -1,3 +1,9 @@
+/**
+ * The access token and how it is renewed.
+ *
+ * Attack: an injected script reading a stored token and using it later. The token is only in this
+ * variable, never in browser storage, a URL or a log.
+ */
 import { request, type RequestOptions } from './client'
 import { ApiError } from './errors'
 
@@ -12,16 +18,22 @@ const expiryListeners = new Set<() => void>()
 let fetchAccessToken: () => Promise<string> = () =>
   Promise.reject(new Error('No refresh handler: call setRefreshHandler first.'))
 
+/**
+ * Sets how a new access token is requested. The auth feature calls it once, because it owns that
+ * endpoint.
+ */
 export function setRefreshHandler(handler: () => Promise<string>) {
   fetchAccessToken = handler
 }
 
+/** Keeps the access token of a new sign-in. */
 export function startSession(token: string) {
   sessionEpoch++
   refreshing = null
   accessToken = token
 }
 
+/** Forgets the access token. */
 export function endSession() {
   sessionEpoch++
   refreshing = null
@@ -34,7 +46,13 @@ export function onSessionExpired(listener: () => void): () => void {
   return () => expiryListeners.delete(listener)
 }
 
-/** Concurrent callers share one request. */
+/**
+ * Gets a new access token. Callers at the same time share one request: each refresh token
+ * works once, and the backend ends the session if an old one is used again later.
+ *
+ * @returns The new token.
+ * @throws ApiError. After a refusal, the session has ended.
+ */
 function refresh(): Promise<string> {
   refreshing ??= (async () => {
     const epoch = sessionEpoch
@@ -64,7 +82,14 @@ function stopIfSessionChanged(epoch: number) {
   if (epoch !== sessionEpoch) throw new ApiError('unauthorized', 'Your session has changed. Please try again.')
 }
 
-/** Sends the access token and, on a 401, refreshes it once and retries. */
+/**
+ * Sends the access token and, on a 401, refreshes it once and retries. Only once, so it can't loop.
+ *
+ * @param path - Path below the API address.
+ * @param options - Method and body.
+ * @returns The JSON body.
+ * @throws ApiError. Kind "unauthorized" means the user has to sign in again.
+ */
 export async function authedRequest<T>(
   path: string,
   options: Omit<RequestOptions, 'token'> = {},

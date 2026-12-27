@@ -1,3 +1,4 @@
+/** The list of sidebar menu items, kept apart from how they look. */
 import { CardIcon, HomeIcon, LayersIcon, RepeatIcon, UsersIcon, WebhookIcon } from '@/shared/components/Icons'
 
 // The sidebar menu. An item without href shows as "Soon".

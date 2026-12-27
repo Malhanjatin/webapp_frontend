@@ -1,7 +1,9 @@
+/** /verify-email/done: end of email verification. */
 import { paths } from '@/config/paths'
 import { site } from '@/config/site'
 import { DonePage } from '../components/DonePage'
 
+/** Confirms that the email was verified. */
 export const EmailVerifiedPage = () => (
   <DonePage
     completed="verify"

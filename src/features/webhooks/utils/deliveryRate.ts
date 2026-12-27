@@ -1,3 +1,4 @@
+/** How reliable the webhooks are overall. */
 import { total } from '@/shared/utils/total'
 import { ENDPOINTS } from '../api'
 

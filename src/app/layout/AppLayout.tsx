@@ -1,3 +1,4 @@
+/** Frame of the signed-in pages. It exists so those pages contain only their own content. */
 import './styles/layout.css'
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'

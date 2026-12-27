@@ -1,3 +1,4 @@
+/** What a client is. */
 import type { PlanId } from '@/features/plans'
 
 export type ClientStatus = 'active' | 'past_due' | 'trial'

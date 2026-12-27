@@ -1,9 +1,15 @@
+/** Animated number. */
 import { useEffect, useRef, useState } from 'react'
 import { reducedMotion } from '@/shared/utils/motion'
 
 const DURATION_MS = 900
 
-/** Rolls from the previous number to the new one. */
+/**
+ * Rolls from the previous number to the new one. Screen readers get only the final number.
+ *
+ * @param props.value - The number to show.
+ * @param props.format - Turns it into text.
+ */
 export function CountUp({ value, format }: { value: number; format: (value: number) => string }) {
   const [shown, setShown] = useState(reducedMotion.matches ? value : 0)
   const current = useRef(shown)

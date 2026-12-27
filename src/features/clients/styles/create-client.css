@@ -1,3 +1,5 @@
+/* Plan choice in the "Create a client" window. */
+
 .plans {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

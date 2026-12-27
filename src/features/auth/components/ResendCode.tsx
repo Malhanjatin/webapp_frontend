@@ -1,10 +1,15 @@
+/** Lets people ask for another code, but not too often. */
 import { useRef, useState } from 'react'
 import { toApiError } from '@/shared/api'
 import { useCountdown } from '@/shared/hooks/useCountdown'
 
 const COOLDOWN_S = 30
 
-/** Starts on cooldown, because a code has just been sent when it appears. */
+/**
+ * Resend button with a wait. Starts on cooldown, because a code has just been sent when it appears.
+ *
+ * @param props.onResend - Sends the new code. Its error is shown under the button.
+ */
 export function ResendCode({ onResend }: { onResend: () => Promise<void> }) {
   const { left, start } = useCountdown(COOLDOWN_S)
   const [status, setStatus] = useState<{ text: string; failed: boolean }>()

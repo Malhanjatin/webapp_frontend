@@ -1,3 +1,5 @@
+/* "The problem" section. */
+
 .problem {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);

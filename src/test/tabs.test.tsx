@@ -18,7 +18,9 @@ beforeEach(async () => {
 })
 afterEach(() => otherTab.close())
 
+/** The request code the open app is using, for requests no page makes yet. */
 const load = () => import('@/shared/api')
+/** Waits until the other tab has heard this many messages. */
 const nextMessage = async (count: number) => {
   while (heard.length < count) await new Promise((resolve) => setTimeout(resolve, 5))
 }

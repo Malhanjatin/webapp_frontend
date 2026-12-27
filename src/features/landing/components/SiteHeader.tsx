@@ -1,3 +1,4 @@
+/** Header of the website. */
 import '../styles/header.css'
 import { Link, NavLink } from 'react-router-dom'
 import { paths } from '@/config/paths'
@@ -13,6 +14,7 @@ const LINKS = [
   { label: 'How It Works', to: paths.howItWorks },
 ]
 
+/** Announcement, logo, section links, and buttons that depend on whether someone is signed in. */
 export function SiteHeader() {
   const signedIn = useSignedIn()
   return (

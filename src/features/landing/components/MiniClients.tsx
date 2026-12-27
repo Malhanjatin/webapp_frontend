@@ -1,3 +1,4 @@
+/** Small client list for a website tile. */
 import type { Client } from '@/features/clients'
 import { planOf } from '@/features/plans'
 import { Card } from '@/shared/components/Card'

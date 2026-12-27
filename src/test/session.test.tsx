@@ -11,6 +11,7 @@ beforeEach(() => {
 
 const passwordBox = () => screen.getByLabelText<HTMLInputElement>('Password')
 
+/** Signs in through the form and waits for the dashboard. */
 async function signIn() {
   await openApp('/login')
   submitSignIn()
@@ -115,6 +116,7 @@ describe('protected dashboard', () => {
 })
 
 describe('refresh', () => {
+  /** The request code the open app is using, for requests no page makes yet. */
   const load = () => import('@/shared/api')
 
   it('shares one refresh between requests that expire together', async () => {

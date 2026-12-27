@@ -1,4 +1,4 @@
-// What the rest of the app may use. Import from '@/features/auth', not from files inside it.
+/** What the rest of the app may use. Import from '@/features/auth', not from files inside it. */
 export type { User } from './api'
 export { AuthLayout } from './components/AuthLayout'
 export { RequireAuth } from './components/RequireAuth'

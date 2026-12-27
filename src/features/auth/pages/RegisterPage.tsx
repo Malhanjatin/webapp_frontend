@@ -1,3 +1,4 @@
+/** /register: creating an account. Off until the backend has public sign-up. */
 import { useEffect } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { site } from '@/config/site'
@@ -14,6 +15,7 @@ import { StrengthMeter } from '../components/StrengthMeter'
 import { newPasswordError } from '../utils/validation'
 import { useAuth } from '../contexts/AuthProvider'
 
+/** Name, email and password. Continues with the code sent by email. */
 export function RegisterPage() {
   const navigate = useNavigate()
   const { user, flow, startFlow } = useAuth()

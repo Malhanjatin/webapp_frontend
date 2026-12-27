@@ -1,3 +1,5 @@
+/** What the auth pages need from a backend. The real API and the mock both follow it. */
+
 export interface User {
   id: string
   email: string

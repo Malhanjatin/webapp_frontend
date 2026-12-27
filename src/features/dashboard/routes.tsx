@@ -1,3 +1,4 @@
+/** Address of the dashboard. */
 import { Route } from 'react-router-dom'
 import { paths } from '@/config/paths'
 import { DashboardPage } from './pages/DashboardPage'

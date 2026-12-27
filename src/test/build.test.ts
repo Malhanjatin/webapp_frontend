@@ -18,6 +18,7 @@ async function buildWith(settings: Record<string, string>, options: BuildOptions
   return result.output
 }
 
+/** All code of a build as one text. */
 const codeOf = (files: Rollup.RollupOutput['output']) =>
   files.map((file) => (file.type === 'chunk' ? file.code : String(file.source))).join('\n')
 

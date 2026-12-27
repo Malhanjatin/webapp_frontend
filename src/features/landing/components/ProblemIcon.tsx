@@ -1,3 +1,4 @@
+/** Icons of the problem section. Larger and filled, unlike the shared line icons. */
 import type { ReactNode } from 'react'
 
 export type Problem = 'failed' | 'scattered' | 'unclear' | 'silent'

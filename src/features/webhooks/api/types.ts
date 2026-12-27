@@ -1,3 +1,5 @@
+/** What an endpoint and a delivery are. */
+
 export interface Endpoint {
   id: string
   url: string

@@ -1,8 +1,10 @@
+/** Whether webhooks are arriving. */
 import '../styles/webhooks.css'
 import { Card } from '@/shared/components/Card'
 import { AlertIcon, CheckIcon, WebhookIcon } from '@/shared/components/Icons'
 import { DELIVERIES, ENDPOINTS } from '../api'
 
+/** Endpoints with their health, and recent deliveries. Endpoint addresses are text, not links. */
 export function WebhooksCard() {
   return (
     <Card id="webhooks" title="Webhooks" icon={<WebhookIcon />}>

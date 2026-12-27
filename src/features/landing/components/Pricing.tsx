@@ -1,3 +1,4 @@
+/** Pricing section of the website. */
 import '../styles/pricing.css'
 import { Link } from 'react-router-dom'
 import { getStartedPath } from '@/config/screens'
@@ -31,6 +32,7 @@ const OFFERS = [
   },
 ]
 
+/** One card per offer. */
 export function Pricing() {
   return (
     <section className="pricing" id="pricing">

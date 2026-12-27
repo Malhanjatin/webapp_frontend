@@ -1,3 +1,5 @@
+/** Heading used by every section of the website. */
+
 interface SectionHeadingProps {
   eyebrow: string
   title: string
@@ -7,6 +9,7 @@ interface SectionHeadingProps {
   align?: 'center' | 'start'
 }
 
+/** Small label, two-part title and optional text above a section. */
 export function SectionHeading({ eyebrow, title, accent, text, align = 'center' }: SectionHeadingProps) {
   return (
     <header className="section-heading" data-align={align}>

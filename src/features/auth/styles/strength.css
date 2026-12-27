@@ -1,3 +1,5 @@
+/* Password strength bars. */
+
 .strength {
   --level: #ff7b7b;
   margin-top: 10px;

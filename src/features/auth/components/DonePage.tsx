@@ -1,3 +1,4 @@
+/** The "all done" page that ends email verification and password reset. */
 import '../styles/done.css'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
@@ -12,7 +13,10 @@ interface DonePageProps {
   subtitle: string
 }
 
-/** Confirmation at the end of a flow. Opens only right after that flow was completed. */
+/**
+ * Confirmation at the end of a flow, with a link to sign in. Opens only right after that flow was
+ * completed; otherwise it goes to startPath.
+ */
 export function DonePage({ completed, startPath, title, subtitle }: DonePageProps) {
   const { flow, startFlow } = useAuth()
   // Remembered from the first render, because the effect below clears it.

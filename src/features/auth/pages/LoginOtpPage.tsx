@@ -1,9 +1,11 @@
+/** /login/otp: second step of signing in, for accounts that need a code. */
 import { useNavigate } from 'react-router-dom'
 import { paths } from '@/config/paths'
 import { authApi } from '../api'
 import { OtpPage } from '../components/OtpPage'
 import { useAuth } from '../contexts/AuthProvider'
 
+/** Asks for the sign-in code and opens the dashboard. */
 export function LoginOtpPage() {
   const navigate = useNavigate()
   const { signedIn } = useAuth()

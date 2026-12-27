@@ -1,3 +1,5 @@
+/* Modal window. */
+
 .dialog {
   width: min(460px, calc(100vw - 24px));
   padding: 0;

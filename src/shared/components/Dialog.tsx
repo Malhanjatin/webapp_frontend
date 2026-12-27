@@ -1,3 +1,4 @@
+/** Modal window, built on the browser's own dialog so focus and Escape work. */
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { CloseIcon } from './Icons'
 
