@@ -1,0 +1,21 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.chip svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.2;
+}
+
+.chip.good { background: rgb(60 190 110 / 0.13); color: var(--good); }
+.chip.bad { background: rgb(255 95 95 / 0.13); color: var(--bad); }
+.chip.info { background: rgb(80 135 255 / 0.15); color: var(--info); }

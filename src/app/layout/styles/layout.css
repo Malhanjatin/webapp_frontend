@@ -1,0 +1,47 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px;
+  background:
+    radial-gradient(75% 560px at 50% 420px, #2b407a 0%, rgb(30 45 86 / 0.75) 45%, transparent 100%),
+    linear-gradient(to bottom, #10131c 0, #141b30 420px, #101116 1100px);
+}
+
+.app-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: calc(100vh - 32px);
+  min-height: calc(100dvh - 32px);
+  border: 1.5px solid rgb(205 218 255 / 0.5);
+  border-radius: 22px;
+  background: #0c0e1b;
+  box-shadow:
+    0 0 10px rgb(170 195 255 / 0.28),
+    0 0 60px rgb(90 130 255 / 0.25);
+}
+
+.app-main {
+  min-width: 0;
+  padding: 22px 24px 28px;
+  border-left: 1px solid rgb(150 170 230 / 0.12);
+}
+
+@media (max-width: 859.98px) {
+  .app {
+    padding: 8px;
+  }
+
+  .app-frame {
+    display: block;
+  }
+
+  .app-main {
+    padding: 14px 14px 20px;
+    border-left: 0;
+  }
+}

@@ -47,20 +47,6 @@ export const EyeIcon = ({ crossed }: { crossed: boolean }) => (
   </Icon>
 )
 
-/** A renewal loop around a coin. The favicon in index.html uses the same shape. */
-export const LogoMark = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path
-      d="M20.5 10.2A8.7 8.7 0 0 0 4.6 7.4M3.5 13.8a8.7 8.7 0 0 0 15.9 2.8M4.2 3.2v4.4h4.4M19.8 20.8v-4.4h-4.4"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="12" cy="12" r="3" fill="currentColor" />
-  </svg>
-)
-
 export const HomeIcon = () => (
   <Icon>
     <path d="M4 10.5 12 4l8 6.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18ZM12 15v2.5" />
@@ -175,5 +161,11 @@ export const CalendarIcon = () => (
   <Icon>
     <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
     <path d="M3.5 10h17M8 3v4M16 3v4" />
+  </Icon>
+)
+
+export const ArrowUpIcon = () => (
+  <Icon>
+    <path d="M12 19V5M6 11l6-6 6 6" />
   </Icon>
 )

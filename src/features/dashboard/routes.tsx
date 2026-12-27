@@ -1,5 +1,5 @@
 import { Route } from 'react-router-dom'
-import { paths } from '@/shared/paths'
+import { paths } from '@/config/paths'
 import { DashboardPage } from './pages/DashboardPage'
 
-export const dashboardRoutes = <Route path={paths.home} element={<DashboardPage />} />
+export const dashboardRoutes = <Route path={paths.dashboard} element={<DashboardPage />} />

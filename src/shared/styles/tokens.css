@@ -1,0 +1,19 @@
+:root {
+  --text: #f4f6ff;
+  --muted: #98a4cb;
+  --field: #0a1534;
+  --line: rgb(104 130 200 / 0.36);
+  --glow: rgb(58 126 240);
+  --error: #ffa9a9;
+  --error-line: #ff6b6b;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+
+  /* Cards on signed-in pages. */
+  --card: #171725;
+  --inset: #080a14;
+  --soft: #979eb6;
+  --good: #5fd38d;
+  --bad: #ff8d8d;
+  --info: #86b0ff;
+}

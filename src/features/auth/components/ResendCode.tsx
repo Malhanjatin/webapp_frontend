@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { toApiError } from '@/shared/api'
-import { useCountdown } from '@/shared/lib/useCountdown'
+import { useCountdown } from '@/shared/hooks/useCountdown'
 
 const COOLDOWN_S = 30
 

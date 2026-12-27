@@ -1,0 +1,78 @@
+.social {
+  margin-top: 22px;
+}
+
+.page > form + .social { animation-delay: 0.42s; }
+.page > .social + .footer { animation-delay: 0.48s; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgb(150 175 245 / 0.26);
+}
+
+.social-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Black with the original logo colours: both brands' guidelines allow it. */
+.social-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 57px;
+  padding: 0 8px;
+  border: 1px solid rgb(150 175 245 / 0.3);
+  border-radius: 15px;
+  background: #000;
+  color: #ececf0;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.social-button:hover:not([aria-disabled]) {
+  border-color: rgb(170 195 255 / 0.65);
+  background: #101014;
+}
+
+.social-button:focus-visible {
+  border-radius: 15px;
+}
+
+.social-button[aria-disabled] {
+  color: #a3a3a8;
+  cursor: default;
+}
+
+.social .form-error {
+  margin: 14px 0 0;
+}
+
+@media (max-width: 440px) {
+  .social-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .social-button {
+    font-size: 16px;
+  }
+}

@@ -3,11 +3,12 @@ import { Field, PasswordField } from '@/shared/components/Field'
 import { MailIcon } from '@/shared/components/Icons'
 import { Page } from '@/shared/components/Page'
 import { SubmitRow } from '@/shared/components/SubmitRow'
-import { useForm } from '@/shared/lib/useForm'
-import { emailError } from '@/shared/lib/validation'
-import { paths } from '@/shared/paths'
+import { useForm } from '@/shared/hooks/useForm'
+import { emailError } from '@/shared/utils/validation'
+import { paths } from '@/config/paths'
 import { authApi } from '../api'
-import { useAuth } from '../state/AuthProvider'
+import { SocialSignIn } from '../components/SocialSignIn'
+import { useAuth } from '../contexts/AuthProvider'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -23,7 +24,7 @@ export function LoginPage() {
       const email = values.email.trim()
       if (result.status === 'authenticated') {
         setUser(result.user)
-        navigate(paths.home, { replace: true })
+        navigate(paths.dashboard, { replace: true })
       } else if (result.status === 'otp_required') {
         startFlow({ purpose: 'login', email, challengeId: result.challengeId })
         navigate(paths.loginOtp)
@@ -34,7 +35,7 @@ export function LoginPage() {
     },
   })
 
-  if (user) return <Navigate to={paths.home} replace />
+  if (user) return <Navigate to={paths.dashboard} replace />
 
   return (
     <Page eyebrow="Log in to your account" title="Welcome Back!" subtitle="Sign in to manage your subscriptions">
@@ -59,6 +60,7 @@ export function LoginPage() {
         </p>
         <SubmitRow {...form.submitProps}>Sign in</SubmitRow>
       </form>
+      <SocialSignIn />
       <p className="footer">
         New here? <Link to={paths.register}>Create an account</Link>
       </p>

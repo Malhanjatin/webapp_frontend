@@ -1,16 +1,17 @@
+import { env } from '@/config/env'
 import { ApiError } from './errors'
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
 const TIMEOUT_MS = 15_000
 const DEFAULT_RETRY_AFTER_S = 30
 
-interface RequestOptions {
+/** Full address of an endpoint, for the rare case where the browser has to open it. */
+export const apiUrl = (path: string) => env.apiBaseUrl + path
+
+export interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
   token?: string | null
 }
-
-// ---------------------------------------------------------------- transport
 
 /** For endpoints that need no access token. Use authedRequest for everything else. */
 export async function request<T>(path: string, { method = 'POST', body, token }: RequestOptions = {}): Promise<T> {
@@ -23,7 +24,7 @@ export async function request<T>(path: string, { method = 'POST', body, token }:
     const headers: Record<string, string> = { Accept: 'application/json' }
     if (body !== undefined) headers['Content-Type'] = 'application/json'
     if (token) headers.Authorization = `Bearer ${token}`
-    response = await fetch(BASE_URL + path, {
+    response = await fetch(apiUrl(path), {
       method,
       headers,
       credentials: 'include',
@@ -57,9 +58,15 @@ export function unexpectedResponse(): ApiError {
   return new ApiError('server', 'The server sent an unexpected response. Please try again later.')
 }
 
-/** Expected error body: { message?: string, errors?: { [field]: string | string[] } } */
+/**
+ * Error body: { error: { code, message, requestId } }. For validation errors the
+ * message lists the fields: "email: Invalid input; password: Too short".
+ */
 function errorFrom(response: Response, data: unknown): ApiError {
   const { status } = response
+  const body = isRecord(data) && isRecord(data.error) ? data.error : {}
+  const text = typeof body.message === 'string' ? body.message : undefined
+
   if (status === 429) {
     return new ApiError('rate_limit', 'Too many attempts. Please wait a moment before trying again.', {
       retryAfter: parseRetryAfter(response.headers.get('Retry-After')),
@@ -68,18 +75,26 @@ function errorFrom(response: Response, data: unknown): ApiError {
   if (status >= 500) {
     return new ApiError('server', 'Something went wrong on our side. Please try again shortly.')
   }
-
-  const body = isRecord(data) ? data : {}
-  const fieldErrors: Record<string, string> = {}
-  if (isRecord(body.errors)) {
-    for (const [field, value] of Object.entries(body.errors)) {
-      const first: unknown = Array.isArray(value) ? value[0] : value
-      if (typeof first === 'string') fieldErrors[field] = first
-    }
+  if (status === 404 && text === 'Route not found') {
+    // The endpoint itself is missing. Don't let callers mistake it for a refused input.
+    console.error(`The backend has no route for ${response.url}`)
+    return new ApiError('server', 'This isn’t available yet. Please try again later.')
   }
-  const message =
-    typeof body.message === 'string' ? body.message : 'That request couldn’t be completed. Please try again.'
-  return new ApiError(status === 401 ? 'unauthorized' : 'rejected', message, { fieldErrors })
+
+  return new ApiError(
+    status === 401 ? 'unauthorized' : 'rejected',
+    text ?? 'That request couldn’t be completed. Please try again.',
+    { fieldErrors: body.code === 'validation_error' && text ? parseFieldErrors(text) : {} },
+  )
+}
+
+function parseFieldErrors(message: string): Record<string, string> {
+  const errors: Record<string, string> = {}
+  for (const part of message.split('; ')) {
+    const [, field, text] = /^(\w+): (.+)$/.exec(part) ?? []
+    if (field && text) errors[field] ??= text
+  }
+  return errors
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -93,74 +108,4 @@ function parseRetryAfter(header: string | null): number {
     ? Number(header)
     : Math.ceil((Date.parse(header) - Date.now()) / 1000)
   return Number.isFinite(seconds) ? Math.max(1, seconds) : DEFAULT_RETRY_AFTER_S
-}
-
-// ------------------------------------------------------------------ session
-
-// Held in memory only. The refresh token is an httpOnly cookie we never see.
-let accessToken: string | null = null
-let refreshing: Promise<string> | null = null
-/** Bumped on sign-in and sign-out so a late refresh can't overwrite the newer state. */
-let sessionEpoch = 0
-const expiryListeners = new Set<() => void>()
-
-/** Provided by the auth feature, which owns the refresh endpoint. */
-let fetchAccessToken: () => Promise<string> = () =>
-  Promise.reject(new Error('No refresh handler: call setRefreshHandler first.'))
-
-export function setRefreshHandler(handler: () => Promise<string>) {
-  fetchAccessToken = handler
-}
-
-export function startSession(token: string) {
-  sessionEpoch++
-  accessToken = token
-}
-
-export function endSession() {
-  sessionEpoch++
-  accessToken = null
-}
-
-/** Called when a session can no longer be refreshed. Returns an unsubscribe function. */
-export function onSessionExpired(listener: () => void): () => void {
-  expiryListeners.add(listener)
-  return () => expiryListeners.delete(listener)
-}
-
-/** Concurrent callers share one request. */
-function refresh(): Promise<string> {
-  refreshing ??= (async () => {
-    const epoch = sessionEpoch
-    try {
-      const token = await fetchAccessToken()
-      if (epoch === sessionEpoch) accessToken = token
-      return token
-    } catch (error) {
-      if (epoch === sessionEpoch && error instanceof ApiError && error.kind === 'unauthorized') {
-        endSession()
-        expiryListeners.forEach((listener) => listener())
-      }
-      throw error
-    } finally {
-      refreshing = null
-    }
-  })()
-  return refreshing
-}
-
-/** Sends the access token and, on a 401, refreshes it once and retries. */
-export async function authedRequest<T>(
-  path: string,
-  options: Omit<RequestOptions, 'token'> = {},
-): Promise<T> {
-  const token = accessToken ?? (await refresh())
-  try {
-    return await request<T>(path, { ...options, token })
-  } catch (error) {
-    if (!(error instanceof ApiError) || error.kind !== 'unauthorized') throw error
-    // Another request may already have replaced the token this one used.
-    const fresh = accessToken && accessToken !== token ? accessToken : await refresh()
-    return request<T>(path, { ...options, token: fresh })
-  }
 }

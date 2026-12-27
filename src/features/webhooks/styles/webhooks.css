@@ -1,0 +1,9 @@
+.deliveries {
+  gap: 11px;
+}
+
+.chip.code {
+  min-width: 42px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}

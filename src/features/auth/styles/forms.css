@@ -1,0 +1,14 @@
+.forgot {
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.forgot a {
+  font-weight: 400;
+  text-decoration-color: currentColor;
+}
+
+.resend {
+  text-align: center;
+  color: var(--muted);
+}

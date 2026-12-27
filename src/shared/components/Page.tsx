@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useRef } from 'react'
-import { config } from '@/config'
+import { site } from '@/config/site'
 
 interface PageProps {
   eyebrow: string
@@ -13,7 +13,7 @@ export function Page({ eyebrow, title, subtitle, children }: PageProps) {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    document.title = `${title} · ${config.brand}`
+    document.title = `${title} · ${site.brand}`
   }, [title])
 
   useEffect(() => {

@@ -1,0 +1,58 @@
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 130px;
+  padding: 120px 24px 130px;
+  position: relative;
+  text-align: center;
+}
+
+/* The light reaches past the section, up into the page and down behind the footer. */
+.closing::before {
+  content: '';
+  position: absolute;
+  inset: -110px 0 -330px;
+  z-index: -1;
+  background:
+    radial-gradient(42% 50% at 40% 50%, #37458c, transparent),
+    radial-gradient(38% 34% at 66% 34%, rgb(122 84 78 / 0.75), transparent);
+  pointer-events: none;
+}
+
+.closing h2 {
+  margin: 0;
+  font-size: clamp(36px, 4.7vw, 66px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.closing em {
+  display: block;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.18em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.closing p {
+  max-width: 640px;
+  margin: 18px 0 38px;
+  color: #e6e7f2;
+  font-size: 17px;
+  text-wrap: balance;
+}
+
+.closing .outline-button {
+  --fill: #3e4380;
+  height: 60px;
+  border-radius: 30px;
+}
+
+@media (max-width: 859.98px) {
+  .closing {
+    margin-top: 80px;
+    padding: 80px 16px 90px;
+  }
+}

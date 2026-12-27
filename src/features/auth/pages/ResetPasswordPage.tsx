@@ -2,12 +2,12 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { PasswordField } from '@/shared/components/Field'
 import { Page } from '@/shared/components/Page'
 import { SubmitRow } from '@/shared/components/SubmitRow'
-import { useForm } from '@/shared/lib/useForm'
-import { paths } from '@/shared/paths'
+import { useForm } from '@/shared/hooks/useForm'
+import { paths } from '@/config/paths'
 import { authApi } from '../api'
 import { StrengthMeter } from '../components/StrengthMeter'
-import { newPasswordError } from '../lib/validation'
-import { useAuth } from '../state/AuthProvider'
+import { newPasswordError } from '../utils/validation'
+import { useAuth } from '../contexts/AuthProvider'
 
 export function ResetPasswordPage() {
   const { resetToken } = useAuth().flow

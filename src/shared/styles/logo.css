@@ -1,0 +1,86 @@
+.logo {
+  --beat: 6s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+.logo-tile {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 0.52em;
+  background: linear-gradient(140deg, #f5a45d, #a56fb8 38%, #5f59f5 70%, #2f74f7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 4px 16px rgb(95 89 245 / 0.4);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s;
+}
+
+.logo-tile svg {
+  width: 70%;
+}
+
+.logo-loop {
+  stroke: #fff;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-coin {
+  fill: #fff;
+}
+
+.logo-loop,
+.logo-coin {
+  transform-origin: 12px 12px;
+}
+
+a:hover > .logo .logo-tile {
+  transform: rotate(-8deg) scale(1.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 4px 26px rgb(140 110 250 / 0.8);
+}
+
+/* One beat: the loop makes a turn, the coin answers, and light runs across the name. */
+.logo[data-animated] .logo-loop {
+  animation: logo-turn var(--beat) var(--ease) infinite;
+}
+
+.logo[data-animated] .logo-coin {
+  animation: logo-coin var(--beat) ease-in-out infinite;
+}
+
+.logo[data-animated] .logo-name {
+  background: linear-gradient(100deg, #fff 42%, #f5a45d 47%, #a884f0 53%, #fff 58%) 100% 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: logo-shine var(--beat) ease-in-out infinite;
+}
+
+@keyframes logo-turn {
+  0% { transform: rotate(0); }
+  28%, 100% { transform: rotate(-360deg); }
+}
+
+@keyframes logo-coin {
+  0%, 26%, 100% { transform: scale(1); }
+  10% { transform: scale(0.6); }
+  18% { transform: scale(1.3); }
+}
+
+@keyframes logo-shine {
+  0%, 8% { background-position: 100% 0; }
+  40%, 100% { background-position: 0 0; }
+}

@@ -67,6 +67,11 @@ export function createMockApi(): AuthApi {
     },
     resendLoginOtp: resend,
 
+    async signInWith(provider) {
+      await wait()
+      return signIn(`${provider}.user@x.com`)
+    },
+
     async register({ name, email: rawEmail }) {
       await wait()
       const email = rawEmail.toLowerCase()

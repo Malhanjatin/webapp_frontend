@@ -1,4 +1,4 @@
-import '../auth.css'
+import '../styles/forms.css'
 import { Outlet, useLocation } from 'react-router-dom'
 import { GlowArea } from '@/shared/components/Glow'
 import { ScenePanel } from './ScenePanel'

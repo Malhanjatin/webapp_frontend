@@ -1,33 +1,34 @@
+import '../styles/scene.css'
 import { useEffect, useRef } from 'react'
-import { config } from '@/config'
-import { LogoMark } from '@/shared/components/Icons'
-import { startDunes } from './dunes'
+import { Link } from 'react-router-dom'
+import { paths } from '@/config/paths'
+import { site } from '@/config/site'
+import { Logo } from '@/shared/components/Logo'
+import { startDunes } from '../utils/dunes'
 
 export function ScenePanel() {
   const scene = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (config.panelImage || !scene.current) return
+    if (site.panelImage || !scene.current) return
     return startDunes(scene.current)
   }, [])
 
   return (
-    <aside className="panel" aria-label={`About ${config.brand}`}>
+    <aside className="panel" aria-label={`About ${site.brand}`}>
       {/* The CSS gradient on .scene shows through whenever WebGL isn't available. */}
       <div className="scene" ref={scene} aria-hidden="true">
-        {config.panelImage && <img src={config.panelImage} alt="" />}
+        {site.panelImage && <img src={site.panelImage} alt="" />}
       </div>
-      <p className="brand">
-        <LogoMark />
-        {config.brand}
-      </p>
+      <Link className="brand" to={paths.home}>
+        <Logo animated />
+      </Link>
       <div className="pitch">
         <p className="headline">
-          {config.headline.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
+          {site.headline[0]}
+          <em className="accent-text">{site.headline[1]}</em>
         </p>
-        <p className="tagline">{config.tagline}</p>
+        <p className="tagline">{site.tagline}</p>
       </div>
     </aside>
   )

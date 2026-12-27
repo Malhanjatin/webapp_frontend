@@ -1,0 +1,29 @@
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table-scroll :is(th, td) {
+  padding: 9px 12px 9px 0;
+  border-top: 1px solid rgb(150 170 230 / 0.09);
+  font-weight: 400;
+  text-align: left;
+}
+
+.table-scroll thead th {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.table-scroll .number {
+  padding-right: 4px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

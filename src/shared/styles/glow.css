@@ -1,0 +1,67 @@
+.glow-area {
+  position: relative;
+  width: 100%;
+  max-width: 404px;
+}
+
+.glow-area > :not(.glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.55s var(--ease),
+    width 0.55s var(--ease),
+    height 0.55s var(--ease),
+    opacity 0.4s;
+}
+
+.glow-light {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.3s;
+}
+
+/* A tight halo around the control, and a wide pool of light spilling below it. */
+.glow-light::before,
+.glow-light::after {
+  content: '';
+  position: absolute;
+  background: var(--glow);
+  transition: background-color 0.3s;
+}
+
+.glow-light::before {
+  inset: -3px -4px -5px;
+  border-radius: 20px;
+  opacity: 0.75;
+  filter: blur(12px);
+}
+
+.glow-light::after {
+  inset: -14px -12px -72px;
+  border-radius: 48px;
+  opacity: 0.42;
+  filter: blur(34px);
+}
+
+.glow[data-state='submitting'] .glow-light {
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+.glow[data-state='error'] {
+  --glow: rgb(255 72 84);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+    transform: scale(0.985, 0.9);
+  }
+}

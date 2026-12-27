@@ -1,0 +1,20 @@
+/* Sign-in fills the first screen below the website's header; the sections follow. */
+.entry .shell {
+  min-height: calc(100vh - 113px);
+  min-height: calc(100dvh - 113px);
+  /* Fades out before the edges, to blend into the section below. */
+  background: radial-gradient(48% 50% at 74% 50%, rgb(52 72 168 / 0.55), transparent);
+}
+
+/* The header above already shows the logo. The later steps have no header and keep this one. */
+.entry .brand {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .entry .panel {
+    position: relative;
+    top: 0;
+    height: auto;
+  }
+}

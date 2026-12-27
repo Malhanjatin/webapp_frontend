@@ -1,0 +1,37 @@
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-around;
+  gap: 20px 32px;
+  margin: 0;
+  padding: 38px 12px 18px;
+}
+
+.highlights > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.highlights dd {
+  margin: 0;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.highlights dt {
+  color: #d3d8e8;
+  font-size: 14px;
+}
+
+@media (max-width: 859.98px) {
+  .highlights {
+    grid-template-columns: auto auto;
+    padding-top: 28px;
+  }
+
+  .highlights dd {
+    font-size: 40px;
+  }
+}

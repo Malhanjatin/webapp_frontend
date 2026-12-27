@@ -3,11 +3,11 @@ import { Field } from '@/shared/components/Field'
 import { MailIcon } from '@/shared/components/Icons'
 import { Page } from '@/shared/components/Page'
 import { SubmitRow } from '@/shared/components/SubmitRow'
-import { useForm } from '@/shared/lib/useForm'
-import { emailError } from '@/shared/lib/validation'
-import { paths } from '@/shared/paths'
+import { useForm } from '@/shared/hooks/useForm'
+import { emailError } from '@/shared/utils/validation'
+import { paths } from '@/config/paths'
 import { authApi } from '../api'
-import { useAuth } from '../state/AuthProvider'
+import { useAuth } from '../contexts/AuthProvider'
 
 export function ForgotPasswordPage() {
   const navigate = useNavigate()

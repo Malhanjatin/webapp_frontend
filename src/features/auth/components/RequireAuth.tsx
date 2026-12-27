@@ -3,9 +3,9 @@ import { Link, Navigate, Outlet } from 'react-router-dom'
 import { toApiError } from '@/shared/api'
 import { GlowArea } from '@/shared/components/Glow'
 import { Page } from '@/shared/components/Page'
-import { paths } from '@/shared/paths'
+import { paths } from '@/config/paths'
 import { authApi } from '../api'
-import { useAuth } from '../state/AuthProvider'
+import { useAuth } from '../contexts/AuthProvider'
 
 /** Route guard: everything nested inside it can rely on a signed-in user. */
 export function RequireAuth() {

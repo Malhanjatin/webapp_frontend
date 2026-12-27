@@ -1,0 +1,53 @@
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+
+.plans legend {
+  padding: 0;
+  margin-bottom: 6px;
+  color: #96a6d8;
+  font-size: 14px;
+}
+
+.plans label {
+  position: relative;
+  display: grid;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: #a5adc6;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.plans label strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.plans input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.plans label:has(:checked) {
+  border-color: #6e9cff;
+  background: rgb(80 135 255 / 0.16);
+}
+
+.plans label:has(:focus-visible) {
+  outline: 2px solid #a9c2ff;
+  outline-offset: 2px;
+}

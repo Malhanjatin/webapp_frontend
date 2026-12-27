@@ -1,0 +1,73 @@
+.balance {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.balance::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(34% 30% at 68% 12%, rgb(68 104 232 / 0.85), transparent),
+    radial-gradient(22% 24% at 88% 12%, rgb(196 128 118 / 0.6), transparent),
+    radial-gradient(22% 26% at 12% 74%, rgb(190 112 84 / 0.6), transparent),
+    radial-gradient(34% 18% at 34% 90%, rgb(62 82 200 / 0.7), transparent);
+  animation: sway 14s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  to {
+    transform: translate(-5%, 4%) scale(1.08);
+  }
+}
+
+.balance-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.balance-amount {
+  font-size: 33px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.balance-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #b4bbd2;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.balance-next strong {
+  color: #fff;
+}
+
+.balance-pill {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 7px;
+  margin: 12px 0 20px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 16px;
+  background: rgb(60 64 88 / 0.75);
+  font-size: 13px;
+}
+
+.balance-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+.balance-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: auto;
+}

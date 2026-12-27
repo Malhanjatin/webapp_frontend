@@ -1,0 +1,41 @@
+.client {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+}
+
+.client-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #24305a;
+  color: #c3d5ff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table-scroll tr[data-new] {
+  animation: highlight 2.6s ease-out;
+}
+
+@keyframes highlight {
+  from {
+    background: rgb(80 135 255 / 0.35);
+  }
+}
+
+@media (max-width: 859.98px) {
+  /* The price column already tells plans apart. */
+  #clients :is(th, td):nth-child(2) {
+    display: none;
+  }
+
+  .client {
+    min-width: 0;
+    max-width: 40vw;
+  }
+}

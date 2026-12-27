@@ -1,5 +1,6 @@
 import {
   ApiError,
+  apiUrl,
   authedRequest,
   endSession,
   onSessionExpired,
@@ -8,27 +9,8 @@ import {
   startSession,
   unexpectedResponse,
 } from '@/shared/api'
+import { ENDPOINTS } from './endpoints'
 import type { AuthApi, Challenge, CodeInput, LoginResult, User } from './types'
-
-/**
- * PLACEHOLDERS: replace these with your backend's real paths.
- * This is the only place where auth endpoint paths appear.
- */
-const ENDPOINTS = {
-  login: '/auth/login',
-  loginOtpVerify: '/auth/login/otp/verify',
-  loginOtpResend: '/auth/login/otp/resend',
-  register: '/auth/register',
-  emailVerify: '/auth/email/verify',
-  emailResend: '/auth/email/resend',
-  passwordForgot: '/auth/password/forgot',
-  passwordCodeVerify: '/auth/password/code/verify',
-  passwordCodeResend: '/auth/password/code/resend',
-  passwordReset: '/auth/password/reset',
-  refresh: '/auth/refresh',
-  logout: '/auth/logout',
-  me: '/auth/me',
-} as const
 
 type AuthenticatedBody = { accessToken: string; user: User }
 type LoginBody =
@@ -41,10 +23,18 @@ setRefreshHandler(async () => {
   return body.accessToken
 })
 
+/** Reads { user } from a response. The pages rely on these fields, so a missing one is an error here. */
+function readUser(body: { user?: Partial<User> } | undefined): User {
+  const { id, name, email } = body?.user ?? {}
+  if (!id || !name || !email) throw unexpectedResponse()
+  return { id, name, email }
+}
+
 function signIn(body: AuthenticatedBody | undefined): User {
-  if (!body?.accessToken || !body.user) throw unexpectedResponse()
+  const user = readUser(body)
+  if (!body?.accessToken) throw unexpectedResponse()
   startSession(body.accessToken)
-  return body.user
+  return user
 }
 
 // ---------------------------------------------------------- error adjustment
@@ -88,7 +78,7 @@ export const httpApi: AuthApi = {
       'Email or password is incorrect.',
       request<LoginBody>(ENDPOINTS.login, { body: input }),
     )
-    if (result?.status === 'authenticated') return { status: 'authenticated', user: signIn(result) }
+    if (result && 'accessToken' in result) return { status: 'authenticated', user: signIn(result) }
     if (!result?.challengeId) throw unexpectedResponse()
     return result
   },
@@ -96,6 +86,14 @@ export const httpApi: AuthApi = {
     return signIn(await verifyCode<AuthenticatedBody>(ENDPOINTS.loginOtpVerify, input))
   },
   resendLoginOtp: (input) => request(ENDPOINTS.loginOtpResend, { body: input }),
+
+  signInWith(provider) {
+    // A page load, not a fetch: the provider has to show its own sign-in page.
+    // The backend returns to "/dashboard" with the refresh cookie set, and RequireAuth
+    // restores the session from it.
+    window.location.assign(apiUrl(ENDPOINTS[provider]))
+    return new Promise(() => {})
+  },
 
   register: (input) => request(ENDPOINTS.register, { body: input }),
   verifyEmail: (input) => verifyCode(ENDPOINTS.emailVerify, input),
@@ -118,7 +116,7 @@ export const httpApi: AuthApi = {
 
   async restoreSession() {
     try {
-      return await authedRequest<User>(ENDPOINTS.me, { method: 'GET' })
+      return readUser(await authedRequest<{ user: User }>(ENDPOINTS.me, { method: 'GET' }))
     } catch (error) {
       if (error instanceof ApiError && error.kind === 'unauthorized') return null
       throw error

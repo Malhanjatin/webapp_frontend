@@ -1,0 +1,182 @@
+.bars {
+  --count: 12;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  flex: 1;
+  min-height: 268px;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bar-plot {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  width: min(62%, 36px);
+  padding-top: 12px;
+}
+
+.bar-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  transform-origin: bottom;
+  animation: grow 0.8s calc(0.25s + var(--i) * 0.045s) var(--ease) backwards;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.bar-stack > span {
+  flex-basis: 0;
+  min-height: 3px;
+  border-radius: min(11px, 50%);
+}
+
+/* One hue, darker to lighter with price. Checked for contrast on --card.
+   --rest is the same colour for months that aren't selected. */
+[data-plan='starter'] { --plan: #2348c4; --rest: #2a45a6; }
+[data-plan='growth'] { --plan: #2f74f7; --rest: #2d61c4; }
+[data-plan='scale'] { --plan: #85b6ff; --rest: #4a82d4; }
+
+.bar-stack > span {
+  background: var(--rest);
+  transition: background-color 0.25s;
+}
+
+.bar[data-selected] .bar-stack > span {
+  background: var(--plan);
+}
+
+.bar[data-selected] {
+  color: #fff;
+}
+
+.bar[data-selected] .bar-stack {
+  filter: drop-shadow(0 6px 18px rgb(70 125 255 / 0.65));
+}
+
+.bar[data-selected] .bar-stack::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: #fff;
+  transform: translateX(-50%);
+}
+
+.bar-tip {
+  position: absolute;
+  top: 0;
+  left: calc((var(--at) + 0.92) * 100% / var(--count));
+  width: 158px;
+  padding: 11px 13px;
+  border: 1px solid rgb(180 200 255 / 0.28);
+  border-radius: 12px;
+  background: rgb(10 12 24 / 0.94);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.45);
+  font-size: 12.5px;
+  pointer-events: none;
+  transition: left 0.35s var(--ease);
+  animation: appear 0.4s 0.8s backwards;
+}
+
+.bar-tip[data-side='left'] {
+  left: calc((var(--at) + 0.08) * 100% / var(--count) - 158px);
+}
+
+.bar-tip p {
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid rgb(180 200 255 / 0.14);
+  font-weight: 600;
+}
+
+.bar-tip dl {
+  margin: 0;
+}
+
+.bar-tip dl div {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.7;
+}
+
+.bar-tip dt {
+  color: var(--soft);
+}
+
+.bar-tip dt[data-plan]::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 3px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--plan);
+  vertical-align: middle;
+}
+
+.bar-tip dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.legend span:first-child {
+  margin-right: auto;
+}
+
+.legend [data-plan]::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--plan);
+}
+
+.history-table :is(th, td) {
+  padding-block: 3.5px;
+}
+
+@media (max-width: 859.98px) {
+  .bars {
+    min-height: 220px;
+  }
+
+  .bar {
+    font-size: 10.5px;
+  }
+}

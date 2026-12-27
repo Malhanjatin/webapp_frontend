@@ -1,0 +1,60 @@
+/* The gradient serif line under a large heading. */
+.accent-text {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  /* Room for the italic's overhang, which the text clip would cut off. */
+  padding: 0 0.12em 0.16em;
+  background: linear-gradient(95deg, #f5a45d 4%, #c98795 22%, #8a6be6 38%, #5f59f5 50%, #8a6be6 70%, #c98795) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.22em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  animation: tint 10s ease-in-out infinite alternate;
+}
+
+@keyframes tint {
+  to {
+    background-position: 22% 0;
+  }
+}
+
+/* Pill with a white-to-copper outline: the main action on a page. */
+.outline-button {
+  --fill: #141a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 30px;
+  border: 2px solid transparent;
+  border-radius: 27px;
+  background:
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(100deg, #fff 35%, #f3b48a 70%, #8f7cf5) border-box;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+
+.outline-button:hover {
+  box-shadow: 0 0 30px rgb(130 140 255 / 0.45);
+}
+
+.outline-button svg {
+  transition: transform 0.25s var(--ease);
+}
+
+.outline-button:hover svg {
+  transform: translateX(4px);
+}
+
+.outline-button:focus-visible {
+  border-radius: 27px;
+}

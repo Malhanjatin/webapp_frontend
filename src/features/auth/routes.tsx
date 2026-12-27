@@ -1,11 +1,14 @@
 import { Navigate, Route } from 'react-router-dom'
-import { paths } from '@/shared/paths'
-import { EmailVerifiedPage, PasswordChangedPage } from './pages/DonePages'
+import { paths } from '@/config/paths'
+import { EmailVerifiedPage } from './pages/EmailVerifiedPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
+import { LoginOtpPage } from './pages/LoginOtpPage'
 import { LoginPage } from './pages/LoginPage'
-import { LoginOtpPage, ResetCodePage, VerifyEmailPage } from './pages/OtpPages'
+import { PasswordChangedPage } from './pages/PasswordChangedPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { ResetCodePage } from './pages/ResetCodePage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
+import { VerifyEmailPage } from './pages/VerifyEmailPage'
 
 export const authRoutes = (
   <>

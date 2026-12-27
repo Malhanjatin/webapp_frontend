@@ -1,0 +1,28 @@
+.strength {
+  --level: #ff7b7b;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.strength[data-strength='2'] { --level: #ffc163; }
+.strength[data-strength='3'] { --level: #8fb2ff; }
+.strength[data-strength='4'] { --level: #6fe0a8; }
+
+.strength-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.strength-bars span {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(150 172 230 / 0.22);
+  transition: background-color 0.25s;
+}
+
+.strength-bars span[data-on] {
+  background: var(--level);
+}

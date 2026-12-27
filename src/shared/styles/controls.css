@@ -1,0 +1,89 @@
+.select,
+.text-button {
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: #fff;
+}
+
+.select {
+  height: 32px;
+  padding: 0 30px 0 14px;
+  border-radius: 16px;
+  appearance: none;
+  background: #2a2c3d
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23e3e7f5'/%3E%3C/svg%3E")
+    no-repeat right 13px center / 8px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: #2c2f40;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--ease);
+}
+
+.pill-button:hover {
+  background: #3a3e54;
+}
+
+.pill-button:active {
+  transform: scale(0.97);
+}
+
+.pill-button.primary {
+  background: #fff;
+  color: #0c0e1b;
+}
+
+.pill-button.primary:hover {
+  background: #dfe7ff;
+}
+
+.pill-button.small {
+  height: 34px;
+  padding: 0 14px 0 10px;
+  font-size: 13px;
+}
+
+.pill-button:focus-visible {
+  border-radius: 22px;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  color: #fff;
+}

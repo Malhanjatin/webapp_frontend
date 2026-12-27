@@ -1,4 +1,5 @@
-import { MIN_PASSWORD_LENGTH, passwordStrength } from '../lib/validation'
+import '../styles/strength.css'
+import { MIN_PASSWORD_LENGTH, passwordStrength } from '../utils/validation'
 
 const LABELS = ['', 'Weak', 'Fair', 'Good', 'Strong'] as const
 

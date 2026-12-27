@@ -1,3 +1,4 @@
+import '../styles/otp.css'
 import { type ClipboardEvent, type KeyboardEvent, useId, useRef } from 'react'
 
 const LENGTH = 6

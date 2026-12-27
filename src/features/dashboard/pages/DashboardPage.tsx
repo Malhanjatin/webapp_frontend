@@ -1,55 +1,40 @@
-import '../dashboard.css'
+import '../styles/dashboard.css'
 import { useContext, useEffect, useRef, useState } from 'react'
-import { config } from '@/config'
+import { site } from '@/config/site'
 import { useUser } from '@/features/auth'
-import { SearchContext } from '@/shared/lib/search'
-import { BalanceCard } from '../components/BalanceCard'
-import { ClientsCard } from '../components/ClientsCard'
-import { CreateClientDialog } from '../components/CreateClientDialog'
-import { PaymentsCard } from '../components/PaymentsCard'
-import { RevenueCard } from '../components/RevenueCard'
-import { RevenueHistory } from '../components/RevenueHistory'
-import { WebhooksCard } from '../components/WebhooksCard'
-import { type Client, INITIAL_CLIENTS } from '../data'
+import { type Client, ClientsCard, CreateClientDialog, type NewClient, useClients } from '@/features/clients'
+import { BalanceCard, PaymentsCard } from '@/features/payments'
+import { RevenueCard, RevenueHistory } from '@/features/revenue'
+import { WebhooksCard } from '@/features/webhooks'
+import { Toast } from '@/shared/components/Toast'
+import { SearchContext } from '@/shared/contexts/search'
+import { DashboardHero } from '../components/DashboardHero'
+import { Highlights } from '../components/Highlights'
 
-/** Static for now: sample data from data.ts, kept in memory. A reload resets it. */
+/** Arranges cards from the other features. Each card, its data and its styles live in its own feature. */
 export function DashboardPage() {
   const user = useUser()
-  const [clients, setClients] = useState(INITIAL_CLIENTS)
+  const { clients, newestId, addClient } = useClients()
   const [creating, setCreating] = useState(false)
-  const [newest, setNewest] = useState<Client>()
   const [toast, setToast] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    document.title = `Dashboard · ${config.brand}`
+    document.title = `Dashboard · ${site.brand}`
     heading.current?.focus({ preventScroll: true })
   }, [])
-
-  useEffect(() => {
-    if (!toast) return
-    const timer = setTimeout(() => setToast(''), 4000)
-    return () => clearTimeout(timer)
-  }, [toast])
 
   const query = useContext(SearchContext).trim().toLowerCase()
   const matches = (client: Client) => `${client.name} ${client.email}`.toLowerCase().includes(query)
 
-  function addClient(input: Pick<Client, 'name' | 'email' | 'plan'>) {
-    const client: Client = {
-      ...input,
-      id: `new-${clients.length + 1}`,
-      status: 'active',
-      billedOn: 'Just now',
-      method: 'Card on file',
-    }
-    setClients([client, ...clients])
-    setNewest(client)
-    setToast(`${client.name} was added to your clients.`)
+  function createClient(input: NewClient) {
+    addClient(input)
+    setToast(`${input.name} was added to your clients.`)
   }
 
   return (
     <main className="dashboard">
+      <DashboardHero onCreateClient={() => setCreating(true)} />
       <header className="dashboard-head">
         <h1 ref={heading} tabIndex={-1}>
           Dashboard
@@ -65,16 +50,15 @@ export function DashboardPage() {
         <ClientsCard
           clients={clients}
           search={matches}
-          newestId={newest?.id}
+          newestId={newestId}
           onCreateClient={() => setCreating(true)}
         />
         <WebhooksCard />
       </div>
-      <p className="toast" role="status">
-        {toast}
-      </p>
+      <Highlights clients={clients} />
+      <Toast message={toast} onDone={() => setToast('')} />
       {creating && (
-        <CreateClientDialog existing={clients} onCreate={addClient} onClose={() => setCreating(false)} />
+        <CreateClientDialog existing={clients} onCreate={createClient} onClose={() => setCreating(false)} />
       )}
     </main>
   )

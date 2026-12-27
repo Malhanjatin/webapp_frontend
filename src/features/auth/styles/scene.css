@@ -1,0 +1,99 @@
+.panel {
+  position: sticky;
+  top: 16px;
+  flex: none;
+  width: 49.5%;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
+  border-radius: 10px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(187deg, transparent 67%, #606897 67.2%, #18204f 77%, #060722 100%),
+    linear-gradient(161deg, transparent 34%, #060724 34.3%),
+    linear-gradient(to bottom, #10183a 0%, #2a4174 17%, #5d7fb8 26%, #e9e7dc 34%);
+}
+
+.scene canvas,
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene canvas[hidden] {
+  display: none;
+}
+
+.brand {
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  text-decoration: none;
+}
+
+.pitch {
+  position: absolute;
+  inset: auto 24px 52px;
+  text-align: center;
+}
+
+.headline {
+  font-size: clamp(30px, 3.1vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.tagline {
+  margin-top: 8px;
+  font-size: 14px;
+  letter-spacing: 0.005em;
+  color: #9a9dba;
+  text-wrap: balance;
+}
+
+@media (max-width: 859.98px) {
+  .panel {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: max(30vh, 190px);
+    height: max(30dvh, 190px);
+  }
+
+  .brand {
+    top: 16px;
+    left: 18px;
+  }
+
+  .pitch {
+    bottom: 18px;
+  }
+
+  .headline {
+    font-size: 27px;
+  }
+
+  /* The banner crop puts the text over the bright dune edge. */
+  .scene::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to bottom, transparent, rgb(3 5 28 / 0.85) 75%);
+  }
+
+  .tagline {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #c6cbe2;
+  }
+}

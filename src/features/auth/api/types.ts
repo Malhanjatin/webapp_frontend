@@ -4,6 +4,8 @@ export interface User {
   name: string
 }
 
+export type SocialProvider = 'google' | 'apple'
+
 /** Identifies a one-time code that has been sent. */
 export interface Challenge {
   challengeId: string
@@ -26,6 +28,12 @@ export interface AuthApi {
   login(input: { email: string; password: string }): Promise<LoginResult>
   verifyLoginOtp(input: CodeInput): Promise<User>
   resendLoginOtp(input: Challenge): Promise<Challenge>
+
+  /**
+   * With the real backend this leaves the app for the provider's page and never
+   * resolves; the user comes back through a redirect. The mock signs in directly.
+   */
+  signInWith(provider: SocialProvider): Promise<User>
 
   register(input: { name: string; email: string; password: string }): Promise<Challenge>
   verifyEmail(input: CodeInput): Promise<void>
