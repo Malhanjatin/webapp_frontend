@@ -7,6 +7,17 @@ import type { Plugin } from 'vite'
 const MOCK_FILE = /\/mock\.tsx?$/
 
 /**
+ * Whether requests to this address are encrypted. A path such as "/v1" is on the
+ * site's own address, so it uses the site's https. "//host" is another site, not a path.
+ *
+ * @param address - The value of VITE_API_BASE_URL.
+ */
+function isSafeApiAddress(address: string): boolean {
+  if (/^\/(?![/\\])/.test(address)) return true
+  return URL.canParse(address) && new URL(address).protocol === 'https:'
+}
+
+/**
  * Creates the plugin. Add it to `plugins` in vite.config.ts.
  *
  * @returns A plugin that makes `vite build` fail, with the reason, when a rule is broken.
@@ -16,10 +27,16 @@ export function secureBuild(): Plugin {
     name: 'secure-build',
     apply: 'build',
 
-    // Attack: a public site with the mock on accepts almost any password.
     configResolved({ env }) {
+      // Attack: a public site with the mock on accepts almost any password.
       if (env.VITE_USE_MOCK === 'true') {
         throw new Error('VITE_USE_MOCK is on. The mock must never be in a production build: remove it or set it to false.')
+      }
+
+      // Attack: over plain http, others on the network can read passwords and tokens.
+      const address: string = env.VITE_API_BASE_URL || '/v1'
+      if (!isSafeApiAddress(address)) {
+        throw new Error(`VITE_API_BASE_URL is "${address}". It must start with https://, or be a path such as /v1.`)
       }
     },
 
