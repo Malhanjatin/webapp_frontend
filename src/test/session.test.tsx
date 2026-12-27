@@ -9,6 +9,8 @@ beforeEach(() => {
   backend = startFakeBackend()
 })
 
+const passwordBox = () => screen.getByLabelText<HTMLInputElement>('Password')
+
 async function signIn() {
   await openApp('/login')
   submitSignIn()
@@ -27,8 +29,25 @@ describe('sign-in', () => {
     submitSignIn(USER.email, 'wrong')
     await screen.findByText('Email or password is incorrect.')
     expect(window.location.pathname).toBe('/login')
+    expect(passwordBox().value).toBe('')
+    expect(screen.getByLabelText<HTMLInputElement>('Email address').value).toBe(USER.email)
     // A wrong password is not an expired session.
     expect(backend.countOf('POST /auth/refresh')).toBe(0)
+  })
+
+  it('empties the password when the server can’t be reached', async () => {
+    backend.override['/auth/login'] = () => Promise.reject(new TypeError('offline'))
+    await openApp('/login')
+    submitSignIn()
+    await screen.findByText(/can’t reach the server/)
+    expect(passwordBox().value).toBe('')
+  })
+
+  it('tells password managers which fields these are', async () => {
+    await openApp('/login')
+    expect(screen.getByLabelText('Email address').getAttribute('autocomplete')).toBe('username')
+    expect(passwordBox().autocomplete).toBe('current-password')
+    expect(passwordBox().type).toBe('password')
   })
 
   it('shows a message from the server as text, never as HTML', async () => {

@@ -20,6 +20,7 @@ function ResetPasswordForm({ resetToken }: { resetToken: string }) {
   const { updateFlow } = useAuth()
   const form = useForm({
     initial: { password: '', confirm: '' },
+    secrets: ['password', 'confirm'],
     validate: ({ password, confirm }) => ({
       password: newPasswordError(password),
       confirm: !confirm

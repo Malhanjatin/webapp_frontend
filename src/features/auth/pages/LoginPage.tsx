@@ -18,6 +18,7 @@ export function LoginPage() {
   const { user, signedIn, flow, startFlow } = useAuth()
   const form = useForm({
     initial: { email: flow.email ?? '', password: '' },
+    secrets: ['password'],
     validate: ({ email, password }) => ({
       email: emailError(email),
       password: password ? undefined : 'Enter your password.',

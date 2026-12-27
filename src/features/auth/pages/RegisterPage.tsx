@@ -19,6 +19,7 @@ export function RegisterPage() {
   const { user, flow, startFlow } = useAuth()
   const form = useForm({
     initial: { name: '', email: flow.email ?? '', password: '' },
+    secrets: ['password'],
     validate: ({ name, email, password }) => ({
       name: name.trim() ? undefined : 'Enter your name.',
       email: emailError(email),

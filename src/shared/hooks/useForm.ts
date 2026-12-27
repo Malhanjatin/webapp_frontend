@@ -14,6 +14,11 @@ interface Options<V, R> {
   onSuccess: (result: R, values: V) => void
   /** Field to empty when the server refuses the input, such as a wrong code. */
   clearOnRefusal?: keyof V
+  /**
+   * Password fields. Emptied whenever a submit fails; on success the page and its values are gone.
+   * Attack: at an unlocked screen, "show password" would reveal what was typed earlier.
+   */
+  secrets?: (keyof V)[]
 }
 
 export function useForm<V extends Record<string, string>, R>(options: Options<V, R>) {
@@ -86,8 +91,9 @@ export function useForm<V extends Record<string, string>, R>(options: Options<V,
       fail(known, other.join(' ') || (hasKnown ? undefined : error.message))
 
       if (error.retryAfter > 0) cooldown.start(error.retryAfter)
-      const { clearOnRefusal } = options
-      if (clearOnRefusal && error.isRefusal) setValues((now) => ({ ...now, [clearOnRefusal]: '' }))
+      const { clearOnRefusal, secrets = [] } = options
+      const emptied = clearOnRefusal && error.isRefusal ? [...secrets, clearOnRefusal] : secrets
+      setValues((now) => ({ ...now, ...Object.fromEntries(emptied.map((name) => [name, ''])) }))
     }
   }
 
