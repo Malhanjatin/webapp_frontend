@@ -1,6 +1,7 @@
 import '../styles/header.css'
 import { Link, NavLink } from 'react-router-dom'
 import { paths } from '@/config/paths'
+import { getStartedPath } from '@/config/screens'
 import { useSignedIn } from '@/features/auth'
 import { ArrowRightIcon } from '@/shared/components/Icons'
 import { Logo } from '@/shared/components/Logo'
@@ -18,7 +19,7 @@ export function SiteHeader() {
     <>
       <p className="announcement">
         <span>Every renewal, billed on time.</span>
-        <Link to={paths.register}>
+        <Link to={getStartedPath}>
           Get Started <ArrowRightIcon />
         </Link>
       </p>
@@ -43,7 +44,7 @@ export function SiteHeader() {
               <Link className="pill-button" to={paths.login}>
                 Sign In
               </Link>
-              <Link className="pill-button primary" to={paths.register}>
+              <Link className="pill-button primary" to={getStartedPath}>
                 Get Started
               </Link>
             </>

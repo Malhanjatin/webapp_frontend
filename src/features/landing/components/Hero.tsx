@@ -1,6 +1,6 @@
 import '../styles/hero.css'
 import { Link } from 'react-router-dom'
-import { paths } from '@/config/paths'
+import { getStartedPath } from '@/config/screens'
 import { site } from '@/config/site'
 import type { Client } from '@/features/clients'
 import { ArrowRightIcon } from '@/shared/components/Icons'
@@ -22,7 +22,7 @@ export function Hero({ clients, titleAs: Title = 'h1' }: HeroProps) {
         {site.brand} brings your plans, clients, payments and webhooks into one dashboard, so you can bill on
         time, catch failed payments early, and keep your revenue growing.
       </p>
-      <Link className="outline-button" to={paths.register}>
+      <Link className="outline-button" to={getStartedPath}>
         Start for Free <ArrowRightIcon />
       </Link>
       <DashboardPreview clients={clients} />

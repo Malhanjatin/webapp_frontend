@@ -1,6 +1,7 @@
 import '../styles/social.css'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { screens } from '@/config/screens'
 import { toApiError } from '@/shared/api'
 import { authApi, type SocialProvider } from '../api'
 import { useAuth } from '../contexts/AuthProvider'
@@ -10,6 +11,8 @@ const PROVIDERS = [
   { id: 'google', name: 'Google', logo: <GoogleLogo /> },
   { id: 'apple', name: 'Apple', logo: <AppleLogo /> },
 ] as const
+
+const available = PROVIDERS.filter(({ id }) => screens[id])
 
 export function SocialSignIn() {
   const { signedIn } = useAuth()
@@ -47,11 +50,12 @@ export function SocialSignIn() {
     }
   }
 
+  if (available.length === 0) return null
   return (
     <div className="social">
       <p className="divider">or</p>
       <div className="social-buttons">
-        {PROVIDERS.map(({ id, name, logo }) => (
+        {available.map(({ id, name, logo }) => (
           <button
             key={id}
             type="button"

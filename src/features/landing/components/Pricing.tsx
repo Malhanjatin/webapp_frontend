@@ -1,6 +1,6 @@
 import '../styles/pricing.css'
 import { Link } from 'react-router-dom'
-import { paths } from '@/config/paths'
+import { getStartedPath } from '@/config/screens'
 import { site } from '@/config/site'
 import { CheckIcon } from '@/shared/components/Icons'
 import { SectionHeading } from './SectionHeading'
@@ -42,7 +42,7 @@ export function Pricing() {
             <h3>{offer.name}</h3>
             <p className="offer-text">{offer.text}</p>
             <p className="offer-price">{offer.price} /month</p>
-            <Link className={offer.popular ? 'outline-button' : 'pill-button'} to={paths.register}>
+            <Link className={offer.popular ? 'outline-button' : 'pill-button'} to={getStartedPath}>
               {offer.action}
             </Link>
             <ul>

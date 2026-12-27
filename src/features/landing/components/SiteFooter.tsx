@@ -2,6 +2,7 @@ import '../styles/footer.css'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { paths } from '@/config/paths'
+import { screens } from '@/config/screens'
 import { site } from '@/config/site'
 import { useSignUp } from '@/features/auth'
 import { ArrowUpIcon } from '@/shared/components/Icons'
@@ -22,8 +23,8 @@ const COLUMNS: { title: string; links: { label: string; to?: string }[] }[] = [
     title: 'Account',
     links: [
       { label: 'Sign In', to: paths.login },
-      { label: 'Create Account', to: paths.register },
-      { label: 'Reset Password', to: paths.forgotPassword },
+      ...(screens.signUp ? [{ label: 'Create Account', to: paths.register }] : []),
+      ...(screens.passwordReset ? [{ label: 'Reset Password', to: paths.forgotPassword }] : []),
       { label: 'Dashboard', to: paths.dashboard },
     ],
   },

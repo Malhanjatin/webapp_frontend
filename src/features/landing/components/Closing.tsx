@@ -1,6 +1,6 @@
 import '../styles/closing.css'
 import { Link } from 'react-router-dom'
-import { paths } from '@/config/paths'
+import { getStartedPath } from '@/config/screens'
 import { site } from '@/config/site'
 import { ArrowRightIcon } from '@/shared/components/Icons'
 
@@ -13,7 +13,7 @@ export function Closing() {
       <p>
         Get a clear view of your recurring revenue, stay ahead of every renewal, and grow with {site.brand}.
       </p>
-      <Link className="outline-button" to={paths.register}>
+      <Link className="outline-button" to={getStartedPath}>
         Get Started <ArrowRightIcon />
       </Link>
     </section>

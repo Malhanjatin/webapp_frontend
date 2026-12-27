@@ -1,13 +1,17 @@
 import { useNavigate } from 'react-router-dom'
-import { paths } from '@/config/paths'
+import { getStartedPath } from '@/config/screens'
 import { useAuth } from '../contexts/AuthProvider'
 
-/** Opens the sign-up page with the email already filled in. It travels in memory, never in the URL. */
+/**
+ * Opens sign-up, or sign-in while sign-up is off, with the email already filled in.
+ *
+ * Attack: an email in the URL would stay in browser history and server logs, so it travels in memory.
+ */
 export function useSignUp() {
   const { startFlow } = useAuth()
   const navigate = useNavigate()
   return (email: string) => {
     startFlow({ email })
-    navigate(paths.register)
+    navigate(getStartedPath)
   }
 }
